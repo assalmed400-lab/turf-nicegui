@@ -32,7 +32,7 @@
         .btn-dark { background: #1e293b; color: white; }
 
         textarea { width: 100%; height: 100px; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 13px; background: #f8fafc; direction: ltr; }
-        .status-msg { font-size: 13px; margin-top: 10px; font-weight: 700; text-align: center; padding: 8px; border-radius: 8px; }
+        .status-msg { font-size: 13px; margin-top: 10px; font-weight: 700; text-align: center; padding: 10px; border-radius: 8px; }
 
         .table-wrap { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; }
@@ -58,7 +58,7 @@
         <div id="gap-info" class="gap-info"></div>
     </div>
 
-    <!-- الجلب الآلي عبر ممر آمن -->
+    <!-- 1. الجلب الآلي المباشر -->
     <div class="card">
         <div class="card-title">📡 1. الجلب الآلي المباشر (PMU)</div>
         <div class="row-controls">
@@ -69,6 +69,7 @@
                 <option value="3">R3 (الاجتماع 3)</option>
                 <option value="4">R4 (الاجتماع 4)</option>
                 <option value="5">R5 (الاجتماع 5)</option>
+                <option value="6">R6 (الاجتماع 6)</option>
             </select>
             <select id="course-select">
                 <option value="1">C1 (السباق 1)</option>
@@ -81,16 +82,17 @@
                 <option value="8">C8 (السباق 8)</option>
             </select>
         </div>
-        <button class="btn btn-primary" onclick="fetchPMURace()">⚡ جلب وتحليل السباق آلياً</button>
+        <button type="button" class="btn btn-primary" onclick="fetchPMURace()">⚡ جلب وتحليل السباق آلياً</button>
         <div id="api-status" class="status-msg" style="display:none;"></div>
     </div>
 
-    <!-- اللصق الذكي المطور -->
+    <!-- 2. اللصق الذكي المطور للهاتف -->
     <div class="card">
-        <div class="card-title">📋 2. اللصق الذكي السريع (من أي موقع سباقات)</div>
-        <textarea id="paste-box" placeholder="انسخ قائمة الخيول من أي موقع (Zone-Turf, Geny, PMU) والصقها هنا..."></textarea>
-        <button class="btn btn-success" onclick="parsePastedText()">🔍 استخراج وتحليل النص الملصق</button>
-        <button class="btn btn-warning" onclick="loadDemoRace()">🧪 اختبار فوري ببيانات سباق Quinté</button>
+        <div class="card-title">📋 2. اللصق الذكي (يدعم نسخ الهاتف من Geny و Zone-Turf)</div>
+        <textarea id="paste-box" placeholder="انسخ صفحة السباق من Geny أو Zone-Turf والصقها هنا..."></textarea>
+        <button type="button" class="btn btn-success" onclick="parsePastedText()">🔍 استخراج وتحليل النص الملصق</button>
+        <div id="paste-status" class="status-msg" style="display:none;"></div>
+        <button type="button" class="btn btn-warning" onclick="loadDemoRace()">🧪 اختبار فوري ببيانات سباق Quinté</button>
     </div>
 
     <!-- جدول النتائج -->
@@ -131,77 +133,71 @@
                 <tbody id="input-tbody"></tbody>
             </table>
         </div>
-        <button class="btn btn-dark" onclick="runAnalysis()">🔄 إعادة حساب التعديلات</button>
+        <button type="button" class="btn btn-dark" onclick="runAnalysis()">🔄 إعادة حساب التعديلات</button>
     </div>
 
 </div>
 
 <script>
-    // ضبط التاريخ الافتراضي
     document.getElementById('race-date').valueAsDate = new Date();
     let horses = [];
     let currentRaceInfo = "";
 
-    function showStatus(msg, isError = false) {
-        const el = document.getElementById('api-status');
+    function showBoxStatus(boxId, msg, isError = false) {
+        const el = document.getElementById(boxId);
         el.style.display = 'block';
-        el.style.backgroundColor = isError ? '#fee2e2' : '#dbeafe';
-        el.style.color = isError ? '#b91c1c' : '#1e40af';
+        el.style.backgroundColor = isError ? '#fee2e2' : '#dcfce7';
+        el.style.color = isError ? '#b91c1c' : '#15803d';
         el.textContent = msg;
     }
 
+    // 1. الجلب الآلي مع مسارات بديلة متعددة
     async function fetchPMURace() {
         const dateVal = document.getElementById('race-date').value;
         const rNum = document.getElementById('reunion-select').value;
         const cNum = document.getElementById('course-select').value;
 
-        if (!dateVal) return showStatus('⚠️ اختر التاريخ أولاً', true);
+        if (!dateVal) return showBoxStatus('api-status', '⚠️ اختر التاريخ أولاً', true);
         const parts = dateVal.split('-');
         const pmuDate = `${parts[2]}${parts[1]}${parts[0]}`;
 
-        showStatus('⏳ جاري الاتصال بخادم السباقات وسحب البيانات...');
+        showBoxStatus('api-status', '⏳ جاري الاتصال وسحب بيانات السباق...');
 
         const targetUrl = `https://pmu.fr{pmuDate}/R${rNum}/C${cNum}/participants`;
-        const proxyUrl = `https://allorigins.win{encodeURIComponent(targetUrl)}`;
+        const endpoints = [
+            targetUrl,
+            `https://codetabs.com{encodeURIComponent(targetUrl)}`,
+            `https://allorigins.win{encodeURIComponent(targetUrl)}`
+        ];
 
-        try {
-            const response = await fetch(proxyUrl);
-            if (!response.ok) throw new Error('تعذر الوصول للسباق');
-            const textData = await response.text();
-            const data = JSON.parse(textData);
-
-            if (!data.participants || data.participants.length === 0) {
-                throw new Error('لم يتم العثور على خيول لهذا التاريخ/السباق (تأكد من سنة التاريخ في الهاتف)');
-            }
-
-            horses = data.participants
-                .filter(p => p.statut === 'PARTANT')
-                .map(p => {
-                    let shoe = 'F';
-                    if (p.deferre === 'DEFERRE_ANTERIEURS_POSTERIEURS') shoe = 'D4';
-                    else if (p.deferre === 'DEFERRE_ANTERIEURS') shoe = 'DA';
-                    else if (p.deferre === 'DEFERRE_POSTERIEURS') shoe = 'DP';
-
-                    let cote = 15.0;
-                    if (p.dernierRapportDirect && p.dernierRapportDirect.rapport) {
-                        cote = parseFloat(p.dernierRapportDirect.rapport);
-                    } else if (p.dernierRapportReference && p.dernierRapportReference.rapport) {
-                        cote = parseFloat(p.dernierRapportReference.rapport);
+        let data = null;
+        for (let url of endpoints) {
+            try {
+                const res = await fetch(url);
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json && json.participants) {
+                        data = json;
+                        break;
                     }
+                }
+            } catch (e) {}
+        }
 
-                    return {
-                        num: p.numPmu,
-                        name: p.nom || 'CHEVAL',
-                        shoe: shoe,
-                        driver: 18,
-                        trainer: 17,
-                        alloc: 35000,
-                        cote: cote
-                    };
-                });
+        if (!data || !data.participants || data.participants.length === 0) {
+            return showBoxStatus('api-status', '⚠️ لم يتم سحب البيانات آلياً (قد يكون السباق غير منشور أو محجوب). استخدم مربع "اللصق الذكي" بالأسفل بنسخ الصفحة من Geny!', true);
+        }
 
-            currentRaceInfo = `سباق PMU - R${rNum}C${cNum} (${dateVal})`;
-            showStatus(`✅ تم سحب ${horses.length} حصاناً بنجاح!`);
-            renderInputs();
-            runAnalysis();
+        horses = data.participants
+            .filter(p => p.statut === 'PARTANT')
+            .map(p => {
+                let shoe = 'F';
+                if (p.deferre === 'DEFERRE_ANTERIEURS_POSTERIEURS') shoe = 'D4';
+                else if (p.deferre === 'DEFERRE_ANTERIEURS') shoe = 'DA';
+                else if (p.deferre === 'DEFERRE_POSTERIEURS') shoe = 'DP';
 
+                let cote = 15.0;
+                if (p.dernierRapportDirect && p.dernierRapportDirect.rapport) {
+                    cote = parseFloat(p.dernierRapportDirect.rapport);
+                } else if (p.dernierRapportReference && p.dernierRapportReference.rapport) {
+                    cote = parseFloat(p.dernierRapportReference.rapport);
