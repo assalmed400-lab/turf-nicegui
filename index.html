@@ -5,16 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>المحلل الذكي للسباقات - Pro Live</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
         body { background-color: #f0f4f8; color: #1e293b; padding-bottom: 40px; }
         header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: white; padding: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
         header h1 { font-size: 20px; font-weight: 800; }
-        header p { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
         .container { max-width: 700px; margin: 16px auto; padding: 0 12px; display: flex; flex-direction: column; gap: 16px; }
         .card { background: white; border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-        .card-title { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+        .card-title { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 12px; }
         
-        /* بطاقة القرار */
         .decision-card { border-top: 5px solid #2563eb; text-align: center; }
         .race-title-badge { display: inline-block; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 8px; }
         .top-numbers { font-size: 46px; font-weight: 900; color: #0f172a; margin: 6px 0; letter-spacing: 3px; }
@@ -24,23 +22,21 @@
         .badge-nobet { background: #fee2e2; color: #b91c1c; border: 2px solid #fca5a5; }
         .gap-info { font-size: 13px; color: #475569; margin-top: 10px; font-weight: 600; }
 
-        /* أدوات التحكم والجلب الآلي */
-        .row-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-        select, input[type="date"] { flex: 1; min-width: 90px; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 15px; font-weight: 700; background: #f8fafc; color: #0f172a; }
-        .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px; }
-        .btn:active { transform: scale(0.98); }
-        .btn-primary { background: #2563eb; color: white; margin-top: 10px; }
-        .btn-success { background: #059669; color: white; margin-top: 10px; }
-        .btn-dark { background: #1e293b; color: white; margin-top: 10px; }
+        .row-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+        select, input[type="date"] { flex: 1; min-width: 90px; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14px; font-weight: 700; background: #f8fafc; }
+        .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 10px; }
+        .btn:active { opacity: 0.85; }
+        .btn-primary { background: #2563eb; color: white; }
+        .btn-success { background: #059669; color: white; }
+        .btn-warning { background: #d97706; color: white; }
+        .btn-dark { background: #1e293b; color: white; }
 
-        /* مربع اللصق الذكي */
-        textarea { width: 100%; height: 95px; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 13px; resize: vertical; background: #f8fafc; direction: ltr; }
-        .status-msg { font-size: 13px; margin-top: 8px; font-weight: 600; text-align: center; }
+        textarea { width: 100%; height: 100px; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 13px; background: #f8fafc; direction: ltr; }
+        .status-msg { font-size: 13px; margin-top: 10px; font-weight: 700; text-align: center; padding: 8px; border-radius: 8px; }
 
-        /* الجداول */
         .table-wrap { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; }
-        th { background: #f1f5f9; color: #334155; padding: 10px 6px; font-weight: 700; border-bottom: 2px solid #cbd5e1; }
+        th { background: #f1f5f9; color: #334155; padding: 10px 6px; border-bottom: 2px solid #cbd5e1; }
         td { padding: 8px 4px; border-bottom: 1px solid #e2e8f0; }
         tr.top-row { background-color: #f0fdf4; font-weight: 700; }
         td input, td select { width: 100%; padding: 6px; font-size: 13px; text-align: center; border: 1px solid #cbd5e1; border-radius: 6px; }
@@ -50,22 +46,21 @@
 
 <header>
     <h1>🏇 المحلل الذكي للسباقات (Pro Live)</h1>
-    <p id="header-date"></p>
 </header>
 
 <div class="container">
 
-    <!-- 1. بطاقة القرار النهائي -->
+    <!-- بطاقة القرار -->
     <div class="card decision-card">
-        <div id="race-label" class="race-title-badge">لم يتم تحديد سباق بعد</div>
+        <div id="race-label" class="race-title-badge">في انتظار اختيار السباق</div>
         <div id="top-numbers" class="top-numbers">-- - --</div>
-        <div id="decision-badge" class="badge badge-wait">اختر السباق أو الصق البيانات</div>
+        <div id="decision-badge" class="badge badge-wait">اختر طريقة الإدخال بالأسفل</div>
         <div id="gap-info" class="gap-info"></div>
     </div>
 
-    <!-- 2. الجلب الآلي المباشر لسباقات اليوم (PMU) -->
+    <!-- الجلب الآلي عبر ممر آمن -->
     <div class="card">
-        <div class="card-title">📡 الجلب الآلي المباشر (سباقات PMU)</div>
+        <div class="card-title">📡 1. الجلب الآلي المباشر (PMU)</div>
         <div class="row-controls">
             <input type="date" id="race-date">
             <select id="reunion-select">
@@ -74,7 +69,6 @@
                 <option value="3">R3 (الاجتماع 3)</option>
                 <option value="4">R4 (الاجتماع 4)</option>
                 <option value="5">R5 (الاجتماع 5)</option>
-                <option value="6">R6 (الاجتماع 6)</option>
             </select>
             <select id="course-select">
                 <option value="1">C1 (السباق 1)</option>
@@ -85,21 +79,21 @@
                 <option value="6">C6 (السباق 6)</option>
                 <option value="7">C7 (السباق 7)</option>
                 <option value="8">C8 (السباق 8)</option>
-                <option value="9">C9 (السباق 9)</option>
             </select>
         </div>
         <button class="btn btn-primary" onclick="fetchPMURace()">⚡ جلب وتحليل السباق آلياً</button>
-        <div id="api-status" class="status-msg"></div>
+        <div id="api-status" class="status-msg" style="display:none;"></div>
     </div>
 
-    <!-- 3. مربع اللصق الذكي (Smart Paste) -->
+    <!-- اللصق الذكي المطور -->
     <div class="card">
-        <div class="card-title">📋 اللصق الذكي (انسخ جدول السباق من أي موقع والصقه هنا)</div>
-        <textarea id="paste-box" placeholder="انسخ قائمة الخيول من Zone-Turf أو Geny أو PMU والصقها هنا ثم اضغط على تحليل النص..."></textarea>
+        <div class="card-title">📋 2. اللصق الذكي السريع (من أي موقع سباقات)</div>
+        <textarea id="paste-box" placeholder="انسخ قائمة الخيول من أي موقع (Zone-Turf, Geny, PMU) والصقها هنا..."></textarea>
         <button class="btn btn-success" onclick="parsePastedText()">🔍 استخراج وتحليل النص الملصق</button>
+        <button class="btn btn-warning" onclick="loadDemoRace()">🧪 اختبار فوري ببيانات سباق Quinté</button>
     </div>
 
-    <!-- 4. جدول النتائج المرتبة -->
+    <!-- جدول النتائج -->
     <div class="card" id="results-section" style="display:none;">
         <div class="card-title">🏆 الترتيب النهائي حسب معادلة القوة</div>
         <div class="table-wrap">
@@ -119,9 +113,9 @@
         </div>
     </div>
 
-    <!-- 5. جدول بيانات السباق القابل للتعديل -->
-    <div class="card">
-        <div class="card-title">⚙️ بيانات الخيول المستخرجة (للمراجعة أو التعديل اليدوي)</div>
+    <!-- جدول التعديل اليدوي -->
+    <div class="card" id="edit-section" style="display:none;">
+        <div class="card-title">⚙️ تعديل البيانات يدوياً (اختياري)</div>
         <div class="table-wrap">
             <table>
                 <thead>
@@ -137,64 +131,77 @@
                 <tbody id="input-tbody"></tbody>
             </table>
         </div>
-        <button class="btn btn-dark" onclick="runAnalysis()">🔄 إعادة حساب التعديلات اليدوية</button>
+        <button class="btn btn-dark" onclick="runAnalysis()">🔄 إعادة حساب التعديلات</button>
     </div>
 
 </div>
 
 <script>
-    // ضبط تاريخ اليوم تلقائياً
-    const today = new Date();
-    document.getElementById('header-date').textContent = today.toLocaleDateString('ar-MA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-    document.getElementById('race-date').valueAsDate = today;
-
+    // ضبط التاريخ الافتراضي
+    document.getElementById('race-date').valueAsDate = new Date();
     let horses = [];
-    let currentRaceInfo = "سباق تجريبي";
+    let currentRaceInfo = "";
 
-    // دالة تحويل التاريخ لصيغة PMU (DDMMYYYY)
-    function formatPMUDate(dateStr) {
-        const parts = dateStr.split('-');
-        return `${parts[2]}${parts[1]}${parts[0]}`;
+    function showStatus(msg, isError = false) {
+        const el = document.getElementById('api-status');
+        el.style.display = 'block';
+        el.style.backgroundColor = isError ? '#fee2e2' : '#dbeafe';
+        el.style.color = isError ? '#b91c1c' : '#1e40af';
+        el.textContent = msg;
     }
 
-    // 1. دالة الجلب الآلي من خوادم PMU
     async function fetchPMURace() {
         const dateVal = document.getElementById('race-date').value;
         const rNum = document.getElementById('reunion-select').value;
         const cNum = document.getElementById('course-select').value;
-        const statusEl = document.getElementById('api-status');
 
-        if (!dateVal) return alert('اختر التاريخ أولاً');
-        const pmuDate = formatPMUDate(dateVal);
-        
-        statusEl.style.color = '#2563eb';
-        statusEl.textContent = '⏳ جاري الاتصال وسحب بيانات السباق...';
+        if (!dateVal) return showStatus('⚠️ اختر التاريخ أولاً', true);
+        const parts = dateVal.split('-');
+        const pmuDate = `${parts[2]}${parts[1]}${parts[0]}`;
 
-        const url = `https://pmu.fr{pmuDate}/R${rNum}/C${cNum}/participants`;
+        showStatus('⏳ جاري الاتصال بخادم السباقات وسحب البيانات...');
+
+        const targetUrl = `https://pmu.fr{pmuDate}/R${rNum}/C${cNum}/participants`;
+        const proxyUrl = `https://allorigins.win{encodeURIComponent(targetUrl)}`;
 
         try {
-            const response = await fetch(url);
-            if (!response.ok) throw new Error('السباق غير متوفر أو لم يُنشر بعد');
-            const data = await response.json();
+            const response = await fetch(proxyUrl);
+            if (!response.ok) throw new Error('تعذر الوصول للسباق');
+            const textData = await response.text();
+            const data = JSON.parse(textData);
 
             if (!data.participants || data.participants.length === 0) {
-                throw new Error('لا توجد خيول مسجلة في هذا السباق');
+                throw new Error('لم يتم العثور على خيول لهذا التاريخ/السباق (تأكد من سنة التاريخ في الهاتف)');
             }
 
             horses = data.participants
                 .filter(p => p.statut === 'PARTANT')
                 .map(p => {
-                    // استخراج حالة التنعيل
                     let shoe = 'F';
                     if (p.deferre === 'DEFERRE_ANTERIEURS_POSTERIEURS') shoe = 'D4';
                     else if (p.deferre === 'DEFERRE_ANTERIEURS') shoe = 'DA';
                     else if (p.deferre === 'DEFERRE_POSTERIEURS') shoe = 'DP';
 
-                    // استخراج النسبة المباشرة (Cote)
                     let cote = 15.0;
                     if (p.dernierRapportDirect && p.dernierRapportDirect.rapport) {
                         cote = parseFloat(p.dernierRapportDirect.rapport);
                     } else if (p.dernierRapportReference && p.dernierRapportReference.rapport) {
                         cote = parseFloat(p.dernierRapportReference.rapport);
                     }
+
+                    return {
+                        num: p.numPmu,
+                        name: p.nom || 'CHEVAL',
+                        shoe: shoe,
+                        driver: 18,
+                        trainer: 17,
+                        alloc: 35000,
+                        cote: cote
+                    };
+                });
+
+            currentRaceInfo = `سباق PMU - R${rNum}C${cNum} (${dateVal})`;
+            showStatus(`✅ تم سحب ${horses.length} حصاناً بنجاح!`);
+            renderInputs();
+            runAnalysis();
 
