@@ -1,280 +1,789 @@
-var currentH = [];
-var currentMeta = { name: '', track: '', alloc: 0, type: '', isPrestige: false, archiveNotes: [] };
-var lastPick = null;
-var tracksList = ['Vincennes', 'Auteuil', 'Enghien', 'Longchamp', 'Chantilly', 'Deauville', 'Cagnes-sur-Mer', 'Saint-Cloud', 'Lyon-Parilly', 'Bordeaux', 'Toulouse', 'Marseille', 'Flemington', 'Randwick', 'Sha Tin', 'Ascot', 'Newmarket'];
-var prosList = ['Lefebvre', 'Cottin', 'Pitart', 'Raffin', 'Bazire', 'Abrivard', 'Nivard', 'Rochard', 'Thomain', 'Mottier', 'Giles', 'Charron', 'McDonald', 'Moore', 'Dettori', 'Purton', 'Bowman', 'Lane'];
 
-function run() {
-  currentH = [];
-  lastPick = null;
-  var s = document.getElementById('txt').value;
-  if (!s || s.trim().length < 10) {
-    alert('الرجاء لصق نص السباق في المربع أولاً');
-    return;
-  }
-  var lines = s.split(/\r?\n/);
-  var L = [];
-  var H = [];
-  for (var i = 0; i < lines.length; i++) {
-    var t = lines[i].trim();
-    if (t.length > 0) L.push(t);
-  }
+Partants
+Accueil
+Programme : 02/12/2026
+Hier
+Aujourd'hui
+Demain
 
-  var isGeny = s.indexOf('Casaque') !== -1;
-  var raceName = isGeny ? 'سباق Geny' : 'سباق Racing & Sports';
-  var trackName = '';
-  var allocVal = 0;
-  var raceType = 'Trot';
-  var archiveList = [];
+MERCREDI 2 DÉCEMBRE 2026
+R1
+C1
+DEAUVILLE
+Prix du Manoir de la Salamandre
+R1
+FR
+Deauville
+C1
+C2
+C3
+C4
+C5
+C6
+C7
+C8
+Départ
+12h55
+Arv prov
+Première épreuve
+Plat
+16 partants
+Handicap divisé
+Ref : +18, +19
+Classe 2
+50 900 €
+1 900m
+PSF
+Droite
+Pour chevaux entiers, hongres et juments de 3 ans et au-dessus.
+Terrain :
+Standard
+PMU
+Genybet
+Arrivée/Rapports
+Partants / Pronos
+Interviews
+Rapports probables
+Partants
 
-  var headerText = L.slice(0, 25).join(' ');
-  for (var tIdx = 0; tIdx < tracksList.length; tIdx++) {
-    if (headerText.indexOf(tracksList[tIdx]) !== -1) {
-      trackName = tracksList[tIdx];
-      break;
-    }
-  }
+Statistiques des jockeys
 
-  if (/Haies|Steeple|Cross/i.test(headerText)) raceType = 'Obstacles';
-  else if (/Plat/i.test(headerText)) raceType = 'Plat';
+Statistiques des entraîneurs
+Evolution des poids
+Casaques
+1
+Casaque
+Johnny Hammer
+(9)
+O. d'Andigné
+A. Couétil
+H5
+60kg
+41
+4p5p4p3p6p8p6p6p(25)1p
+17,9
+20,3
+2
+Casaque
+Quiet King
+(11)
+T. Bachelot
+S. Wattel
+H4
+60kg
+41
+7p6p0p6p2p2p(25)3p1p1p
+5,6
+5,6
+3
+Casaque
+Morphewan
+(4)
+M. Barzalona
+P. Cottier
+M6
+59,5kg
+40.5
+0p6p1p4p7p0p5p6p2p2p
+10,1
+13,9
+4
+Casaque
+Al Max
+(12)
+A. Lemaitre
+P. Decouz
+H4
+58kg
+39
+6p7p7p9p0p2p5p3p1p9p
+15
+13
+5
+Casaque
+Boticelli
+(14)
+A. Madamet
+M. Rulec
+H4
+57kg
+38
+1p9p0p4p0p9p(25)2p1p1p
+13,3
+16,7
+6
+Casaque
+Zelman
+(7)
+T. Piccone
+Asso. A.-S. & D. Allard
+H5
+56,5kg
+37.5
+3p0p7p1p0p6p1p0p5p5p
+17,4
+21,2
+7
+Casaque
+Fast Raaj
+(1)
+S. Pasquier
+Y. Barberot
+H8
+56,5kg
+37.5
+8p6p0p0p6p0p3p6p6p4p
+9,4
+12,9
+8
+Casaque
+Olympic Goal
+(2)
+J. Moutard
+F. Monnier
+H6
+56,5kg
+57kg
+37.5
+6p(25)0p0p1p2p2p5p(23)5p
+49,1
+41
+9
+Casaque
+Opalus Road
+(10)
+M. Grandin
+J.-M. Béguigné
+H7
+56kg
+37
+0p0p0p(25)1p3p(24)8p4p0p
+26
+19
+10
+Casaque
+East Grey
+(6)
+M. Favriaux
+E. Libaud
+F4
+55,5kg
+36.5
+3p0p1p0p3p1p(25)8p0p8p
+6,9
+6,3
+11
+Casaque
+Guillerette
+(8)
+Mlle F. Valle Skar
+Mme C. Barande Barbe
+F4
+55kg
+36
+0p0p0p1p0p0p1p0p6p0p
+29,7
+33
+12
+Casaque
+Wheeler
+(5)
+L. Boisseau
+Mme A. Karkosa
+M4
+55kg
+36
+2p1p5p0p5p2p0p0p1p9p
+9,1
+9,1
+13
+Casaque
+Hermès Wood
+(13)
+A. Hamelin
+Mlle C. Fey
+H4
+54kg
+54,5kg
+35
+4p1p0p0p0p4p3p4p1p6p
+23,1
+26,5
+14
+Casaque
+Her Christopher
+(16)
+D. Provost
+M. Cesandri
+H5
+54kg
+35
+2p1p9p6p1p7p4p2p2p3p
+10,2
+14,4
+15
+Casaque
+Mets le Feu
+(3)
+J. Claudic
+M. Pitart
+H4
+54kg
+35
+7p3p5p7p8p0p0p1p1p1p
+42,2
+46,6
+16
+Casaque
+Ingeborg
+(15)
+H. Lebouc
+J. Boisnard
+F3
+54kg
+36
+0p7p9p4p1p6p2p6p3p2p
+55,2
+47,5
+Oeillères
+Oeillères australiennes
+Attache-langue
+Bonnet
+Artifice porté pour la première fois
+Bon à savoir
+Dernier succès sur le parcours
+2. Quiet King
+02/11/2025
+3. Morphewan
+10/08/2024
+5. Boticelli
+28/11/2025
+6. Zelman
+29/11/2024
+10. East Grey
+27/06/2026
+11. Guillerette
+11/08/2026
+12. Wheeler
+19/10/2026
+13. Hermès Wood
+27/10/2026
+14. Her Christopher
+19/10/2026
+Variation de poids
+PRONOSTIC DE LA RÉDACTION
+Favoris
+2
+Casaque
+Quiet King
+1
+Casaque
+Johnny Hammer
+5
+Casaque
+Boticelli
+Opposants
+10
+Casaque
+East Grey
+9
+Casaque
+Opalus Road
+14
+Casaque
+Her Christopher
+13
+Casaque
+Hermès Wood
+4
+Casaque
+Al Max
+Outsiders
+12
+Casaque
+Wheeler
+3
+Casaque
+Morphewan
+6
+Casaque
+Zelman
+7
+Casaque
+Fast Raaj
+16
+Casaque
+Ingeborg
+15
+Casaque
+Mets le Feu
+11
+Casaque
+Guillerette
+8
+Casaque
+Olympic Goal
+Délaissés
+Direction l'hippodrome de Deauville-La Touques ce mercredi pour un Quinté+ qui va se tenir dans le Prix du Manoir de la Salamandre, un gros handicap réservé aux chevaux âgés de 3 ans et plus sur les 1900 mètres de la piste en sable fibré. Auteur d'une bonne rentrée le 7 novembre dans la course référ...
+Voir plus
+Dernière minuteDernière
+minute
+Et si 
+Opalus Road (9)
+ se rappelait à notre bon souvenir ? Lauréat à ce niveau par le passé et déjà sur le sable, il revient en forme après une très longue absence. Bien placé en valeur 37, il convient de s'en méfier.
+SÉLECTIONS DE LA RÉDACTION
+Mario Putrino
+Mario Putrino
+1
+5
+2
+10
+9
+14
+13
+6
+Johnny Hammer (1)
+ peut mettre tout le monde d'accord.
+François Moreau
+François Moreau
+13
+2
+12
+6
+3
+4
+1
+10
+Hermès Wood (13)
+ sur sa lancée.
+Christophe Meyer
+Christophe Meyer
+6
+10
+5
+2
+9
+14
+13
+4
+Zelman (6)
+ peut frapper un grand coup.
+Hubert Debruyne
+Hubert Debruyne
+1
+5
+10
+2
+9
+14
+13
+4
+Boticelli (5)
+ est incontournable.
+Sébastien Longubardo
+Sébastien Longubardo
+4
+14
+2
+5
+10
+7
+3
+15
+Her Christopher (14)
+, confirmation attendue !
+Synthèse de la rédaction
+2
+Casaque
+Quiet King
+29 pts
+5
+Casaque
+Boticelli
+25 pts
+10
+Casaque
+East Grey
+23 pts
+1
+Casaque
+Johnny Hammer
+18 pts
+14
+Casaque
+Her Christopher
+16 pts
+13
+Casaque
+Hermès Wood
+14 pts
+6
+Casaque
+Zelman
+14 pts
+4
+Casaque
+Al Max
+13 pts
+9
+Casaque
+Opalus Road
+12 pts
+12
+Casaque
+Wheeler
+6 pts
+3
+Casaque
+Morphewan
+6 pts
+7
+Casaque
+Fast Raaj
+3 pts
+15
+Casaque
+Mets le Feu
+1 pts
+16
+Casaque
+Ingeborg
+0 pts
+11
+Casaque
+Guillerette
+0 pts
+8
+Casaque
+Olympic Goal
+0 pts
+Pour établir la Synthèse, on attribue 8 points pour chaque cheval placé en tête d'un pronostic, puis 7 points pour le deuxième cheval, 6 points pour le troisième cheval, 5 points pour le quatrième cheval, 4 points pour le cinquième cheval, 3 points pour le sixième cheval, 2 points pour le septième cheval, 1 point pour le huitième cheval.
+SÉLECTIONS DE NOS CONFRÈRES
+Sud Ouest
+10
+2
+9
+1
+5
+14
+13
+6
+La Dépêche logo
+La Dépêche
+2
+7
+5
+10
+9
+14
+11
+8
+Courrier de l'Ouest logo
+Courrier de l'Ouest
+2
+1
+5
+10
+9
+14
+13
+7
+Le Parisien logo
+Le Parisien
+10
+4
+2
+13
+5
+1
+14
+6
+Radio
+HE
+Radio Haute-Epine
+2
+15
+5
+9
+10
+14
+6
+13
+Presse Océan
+2
+1
+5
+10
+9
+14
+13
+8
+EchoFM logo
+Echo FM
+10
+1
+5
+9
+14
+2
+11
+4
+Scoopdyga logo
+Scoopdyga
+2
+1
+5
+10
+9
+14
+13
+7
+AIP
+AIP
+1
+2
+5
+10
+9
+14
+13
+4
+Radio Kazak logo
+Radio Kazak
+2
+1
+5
+14
+10
+9
+7
+13
+Le Républicain Lorrain logo
+Le Républicain Lorrain
+2
+1
+5
+10
+9
+14
+13
+4
+La Casaque
+2
+14
+5
+1
+10
+13
+9
+6
+Synthèse de la presse
+2
+Casaque
+Quiet King
+87 pts
+5
+Casaque
+Boticelli
+68 pts
+10
+Casaque
+East Grey
+66 pts
+1
+Casaque
+Johnny Hammer
+63 pts
+9
+Casaque
+Opalus Road
+45 pts
+14
+Casaque
+Her Christopher
+42 pts
+13
+Casaque
+Hermès Wood
+22 pts
+7
+Casaque
+Fast Raaj
+11 pts
+4
+Casaque
+Al Max
+10 pts
+15
+Casaque
+Mets le Feu
+7 pts
+6
+Casaque
+Zelman
+5 pts
+11
+Casaque
+Guillerette
+4 pts
+8
+Casaque
+Olympic Goal
+2 pts
+16
+Casaque
+Ingeborg
+0 pts
+12
+Casaque
+Wheeler
+0 pts
+3
+Casaque
+Morphewan
+0 pts
+Pour établir la Synthèse, on attribue 8 points pour chaque cheval placé en tête d'un pronostic, puis 7 points pour le deuxième cheval, 6 points pour le troisième cheval, 5 points pour le quatrième cheval, 4 points pour le cinquième cheval, 3 points pour le sixième cheval, 2 points pour le septième cheval, 1 point pour le huitième cheval.
+PASSÉ DE LA COURSE
+02/12
+2025
+Plat
+Deauville
+Prix du Manoir de la Salamandre
+1 900m
+Droite
+PSF
+Hand.
 
-  var allocMatch = headerText.match(/(\d{2,3}\s?\d{3})\s*€/);
-  if (allocMatch) {
-    allocVal = parseInt(allocMatch[1].replace(/\s/g, ''), 10);
-  }
+03/12
+2024
+Plat
+Deauville
+Prix du Manoir de la Salamandre
+1 900m
+Droite
+PSF
+Hand.
 
-  var inArchive = false;
-  for (var i = 0; i < L.length; i++) {
-    if ((L[i].indexOf('Prix ') === 0 || L[i].indexOf('Race ') === 0) && raceName.indexOf('سباق') === 0) {
-      raceName = L[i].substring(0, 26);
-    }
-    if (L[i].indexOf('PASSÉ DE LA COURSE') !== -1) {
-      inArchive = true;
-      continue;
-    }
-    if (inArchive) {
-      if (/^\d{2}\/\d{2}/.test(L[i]) && archiveList.length < 4) {
-        archiveList.push(L.slice(i, i + 6).join(' - '));
-      }
-      if (L[i].indexOf('Copyright') !== -1 || L[i].indexOf('bonus') !== -1) {
-        inArchive = false;
-      }
-    }
-  }
+29/11
+2023
+Plat
+Deauville
+Prix du Manoir de la Salamandre
+1 900m
+Droite
+PSF
+Hand.
 
-  for (var i = 0; i < L.length; i++) {
-    if (isGeny) {
-      if (L[i].indexOf('PRONOSTIC') !== -1 || L[i].indexOf('Bon à savoir') !== -1) break;
-      var n = parseInt(L[i], 10);
-      if (n >= 1 && n <= 24 && String(n) === L[i] && L[i + 1] === 'Casaque') {
-        var nm = L[i + 2] || '';
-        var jk = L[i + 3] || '';
-        var tr = L[i + 4] || '';
-        var mu = 'Inédit';
-        var ct = 18.0;
-        var shoe = 'F';
-        var cotesFound = [];
+29/11
+2022
+Plat
+Deauville
+Prix du Manoir de la Salamandre
+1 900m
+Droite
+PSF
+Hand.
 
-        for (var j = i + 3; j < Math.min(i + 13, L.length); j++) {
-          if (L[j + 1] === 'Casaque') break;
-          if (L[j] === 'Inédit' || /[0-9Atd][pahc]/i.test(L[j])) {
-            if (L[j].indexOf(' ') === -1 && L[j].indexOf('kg') === -1) mu = L[j];
-          }
-          if (L[j] === 'D4' || L[j] === 'DA' || L[j] === 'DP') {
-            shoe = L[j];
-          }
-          // التقاط النسبة بدقة (تجنب المسافات مثل 2 700m والأوزان مثل 68kg)
-          if (/^\d{1,3}([.,]\d{1,2})?$/.test(L[j])) {
-            var v = parseFloat(L[j].replace(',', '.'));
-            if (v >= 1.2 && v <= 150) {
-              cotesFound.push(v);
-            }
-          }
-        }
-        if (cotesFound.length > 0) {
-          ct = cotesFound[cotesFound.length - 1];
-        }
-        var exists = false;
-        for (var x = 0; x < H.length; x++) {
-          if (H[x].n === n) exists = true;
-        }
-        if (!exists) {
-          H.push({ n: n, nm: nm, jk: jk, tr: tr, mu: mu, shoe: shoe, ct: ct, bonus: false });
-        }
-      }
-    } else {
-      var m = L[i].match(/^(\d{1,2})[\.\)\s-]+([A-Za-z][A-Za-z\s'-]{2,24})/);
-      var n2 = parseInt(L[i], 10);
-      var candN = 0;
-      var candNm = '';
-      var blk = '';
-      if (m) {
-        candN = parseInt(m[1], 10);
-        candNm = m[2].trim();
-        blk = L.slice(i, i + 6).join(' ');
-      } else if (n2 >= 1 && n2 <= 24 && String(n2) === L[i] && L[i + 1] && /^[A-Za-z][A-Za-z\s'-]{2,24}$/.test(L[i + 1])) {
-        candN = n2;
-        candNm = L[i + 1].trim();
-        blk = L.slice(i, i + 7).join(' ');
-      }
-      if (candN >= 1 && candN <= 24) {
-        var exists2 = false;
-        for (var y = 0; y < H.length; y++) {
-          if (H[y].n === candN) exists2 = true;
-        }
-        if (!exists2) {
-          var fm = blk.match(/\b([0-9xXfF]{3,8})\b/);
-          var mu2 = fm ? fm[1] : '-';
-          var om = blk.match(/\$?(\d{1,3}\.\d{1,2})\b/);
-          var ct2 = om ? parseFloat(om[1]) : 12.0;
-          var rt = blk.match(/\b(8\d|9\d|1[0-3]\d)\b/);
-          var rtB = rt ? (parseInt(rt[1], 10) - 75) * 0.5 : 0;
-          H.push({ n: candN, nm: candNm.toUpperCase(), jk: blk, tr: '', mu: mu2, shoe: 'F', ct: ct2, rt: rtB, bonus: false });
-        }
-      }
-    }
-  }
+COURSES DE RÉFÉRENCE
+07/11
+2026
+Plat
+Deauville
+Prix de l'Opération Epsom
+1 900m
+Droite
+PSF
+Hand.
 
-  if (H.length < 2) {
-    alert('لم يتم العثور على خيول كافية، تأكد من نسخ جدول المشاركين');
-    return;
-  }
+6 chevaux
+19/10
+2026
+Plat
+Deauville
+Prix de la Forêt de Lyons
+1 900m
+Droite
+PSF
+Hand.
 
-  currentH = H;
-  currentMeta = { name: raceName, track: trackName, alloc: allocVal, type: raceType, isPrestige: !!trackName, archiveNotes: archiveList };
-  recalc();
-}
+3 chevaux
+04/09
+2026
+Plat
+Chantilly
+Prix du Bois Franc
+1 700m
+Droite
+PSF
+Cl. 3
 
-function toggleBonus(num) {
-  for (var i = 0; i < currentH.length; i++) {
-    if (currentH[i].n === num) {
-      currentH[i].bonus = !currentH[i].bonus;
-      break;
-    }
-  }
-  recalc();
-}
+3 chevaux
+19/05
+2026
+Plat
+Chantilly
+Prix de la Forêt de Chantilly
+1 900m
+Droite
+PSF
+Hand.
 
-function scoreMusique(mu) {
-  if (!mu || mu === 'Inédit' || mu === '-') return 6;
-  var clean = mu.replace(/\(\d+\)/g, '');
-  var races = clean.match(/[0-9Atd][pahc]/gi);
-  if (!races) {
-    var digits = clean.slice(0, 4).split('');
-    var s = 8;
-    for (var i = 0; i < digits.length; i++) {
-      var w = (4 - i) * 0.45;
-      if (digits[i] === '1') s += 14 * w;
-      else if (digits[i] === '2') s += 9 * w;
-      else if (digits[i] === '3') s += 6 * w;
-    }
-    return s;
-  }
-  var total = 10;
-  var limit = Math.min(4, races.length);
-  for (var i = 0; i < limit; i++) {
-    var pos = races[i].charAt(0).toUpperCase();
-    var weight = (4 - i) * 0.45;
-    if (pos === '1') total += 18 * weight;
-    else if (pos === '2') total += 12 * weight;
-    else if (pos === '3') total += 8 * weight;
-    else if (pos === '4' || pos === '5') total += 4 * weight;
-    else if (pos === '0' || pos === 'A' || pos === 'T' || pos === 'D') total -= 4;
-  }
-  return Math.max(2, total);
-}
+2 chevaux
+01/02
+2026
+Plat
+Cagnes-sur-Mer
+Prix des Chèvrefeuilles
+1 600m
+Gauche
+PSF
+Hand.
 
-function recalc() {
-  var H = currentH.slice();
-  var trackBonus = currentMeta.isPrestige ? 5 : 0;
-  var allocBonus = (currentMeta.alloc >= 35000) ? 5 : (currentMeta.alloc >= 20000 ? 2 : 0);
-  var isIneditArchive = currentMeta.archiveNotes.join(' ').indexOf('Inéd') !== -1;
+2 chevaux
+06/12
+2025
+Plat
+Chantilly
+Prix de la Route du Duc d'Enghien
+1 900m
+Droite
+PSF
+Cl. 1
 
-  for (var i = 0; i < H.length; i++) {
-    var h = H[i];
-    var sc = trackBonus + allocBonus;
+2 chevaux
 
-    // 1. تقييم الأداء
-    if (h.mu === 'Inédit' || h.mu === '-') {
-      sc += isIneditArchive ? 16 : 6;
-    } else {
-      sc += scoreMusique(h.mu);
-    }
+1400MAD de bonus de bienvenue avec code TURF30
 
-    // 2. التنعيل في سباقات Trot
-    if (currentMeta.type === 'Trot') {
-      if (h.shoe === 'D4') sc += 16;
-      else if (h.shoe === 'DA' || h.shoe === 'DP') sc += 9;
-    }
-
-    // 3. تقييم النسبة بمعادلة متدرجة دقيقة (تمنع تكرار الأرقام)
-    var coteScore = Math.max(0, 32 - (h.ct * 1.1));
-    sc += coteScore;
-
-    // 4. كفاءة الفارس والمدرب
-    var jt = h.jk + ' ' + h.tr;
-    for (var pIdx = 0; pIdx < prosList.length; pIdx++) {
-      if (jt.indexOf(prosList[pIdx]) !== -1) {
-        sc += 8;
-        break;
-      }
-    }
-    if (h.rt) sc += h.rt;
-    if (h.bonus) sc += 15;
-    h.sc = Math.round(sc * 10) / 10;
-  }
-
-  H.sort(function(a, b) { return b.sc - a.sc; });
-  var thirdSc = H[2] ? H[2].sc : 0;
-  var g = Math.round((H[0].sc - thirdSc) * 10) / 10;
-  var decTxt = (g >= 7.5 && H[0].sc >= 50) ? 'راهن (BET) ✅' : 'لا تراهن 🛑';
-
-  var metaTxt = currentMeta.name;
-  if (currentMeta.track) metaTxt += ' | 🏟️ ' + currentMeta.track;
-  if (currentMeta.alloc) metaTxt += ' | 💰 ' + currentMeta.alloc + '€';
-  document.getElementById('rtitle').textContent = metaTxt;
-
-  document.getElementById('top2').textContent = H[0].n + ' - ' + H[1].n;
-  var d = document.getElementById('dec');
-  d.textContent = decTxt;
-  if (decTxt.indexOf('BET') !== -1) {
-    d.style.background = '#dcfce7';
-    d.style.color = '#15803d';
-  } else {
-    d.style.background = '#fee2e2';
-    d.style.color = '#b91c1c';
-  }
-  document.getElementById('info').textContent = 'الأقوى: #' + H[0].n + ' (' + H[0].nm + ') و #' + H[1].n + ' (' + H[1].nm + ') | الفارق: +' + g;
-
-  var archEl = document.getElementById('archive-panel');
-  if (currentMeta.archiveNotes.length > 0) {
-    archEl.style.display = 'block';
-    archEl.innerHTML = '<b>📜 بصمة أرشيف الجائزة (السنوات السابقة):</b><br>' + currentMeta.archiveNotes.join('<br>');
-  } else {
-    archEl.style.display = 'none';
-  }
-
-  lastPick = {
-    date: new Date().toLocaleDateString('ar-MA', { month: 'numeric', day: 'numeric' }),
-    race: currentMeta.name,
-    nums: H[0].n + ' - ' + H[1].n,
-    status: 'قيد الانتظار ⏳'
-  };
-  document.getElementById('savebtn').style.display = 'block';
-
-  var html = '';
-  for (var i = 0; i < H.length; i++) {
-    var sCls = H[i].bonus ? 'star-btn star-active' : 'star-btn';
-    var rowBg = (i < 2) ? 'background:#dcfce7;font-weight:bold' : '';
-    var shoeTag = (H[i].shoe && H[i].shoe !== 'F') ? ' <small style="color:#059669">[' + H[i].shoe + ']</small>' : '';
-    html += '<tr style="' + rowBg + '"><td>' + (i + 1) + '</td><td>' + H[i].n + '</td><td>' + H[i].nm + shoeTag + '</td><td>' + H[i].mu + '</td><td>' + H[i].ct + '</td><td><button class="' + sCls + '" onclick="toggleBonus(' + H[i].n + ')">⭐</button></td><td>' + H[i].sc + '</td></tr>';
-  }
-  document.getElementById('tb').innerHTML = html;
-  document.getElementById('resbox').style.display = 'block';
-}
-
-function saveBet() {
-  if (!lastPick) return;
-  var list = JSON.parse(localStorage.getItem('turf_hist') || '[]');
-  list.unshift(lastPick);
-  localStorage.setItem('turf_hist', JSON.stringify(list));
+1̶0̶0̶$ 130$ de bonus de bienvenue avec le code TURF30
+Programme
+Hier
+Aujourd'hui
+Demain
+Conseils du jour
+Bons coups
+Dernières minutes
+Chevaux repérés
+Quinté+
+Hier
+Aujourd'hui
+Demain
+Aujourd'hui en course
+Chevaux
+Jockeys & drivers
+Entraîneurs
+Geny
+Contact
+Guide Turf
+Conditions générales
+Index égalité F/H
+Charte de confidentialité
+Gérer mes cookies
+Mentions légales
+Geny & Moi
+Mon profil
+Mon bloc-notes
+Mon challenge
+Copyright © Geny 2026
+INTERDICTION VOLONTAIRE DE JEU
+Toute personne peut demander à être interdite de jeux. Cette demande est formée auprès de l'Autorité nationale des jeux. Cette interdiction est applicable dans les casinos, dans les clubs de jeux, sur les sites de jeux et de paris en ligne exploités par les opérateurs de jeux agréés en France, sur le site de jeux de loterie en ligne exploité par La Française des jeux ainsi que sur les bornes de jeux accessibles avec un compte joueur exploitées par les opérateurs titulaires de droits exclusifs, notamment La Française des jeux et le Pari mutuel urbain. Cette interdiction est prononcée pour une durée qui ne peut être inférieure à trois ans. Elle est renouvelable tacitement.
+Arrivée et rapports de la course Prix Hyères III à Cagnes-sur-Mer le 2 décembre 2026 | Geny
