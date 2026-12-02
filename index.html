@@ -1,73 +1,64 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>المحلل الذكي للسباقات - Geny & PMU Pro</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-        body { background-color: #f0f4f8; color: #1e293b; padding-bottom: 40px; }
-        header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: white; padding: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-        header h1 { font-size: 19px; font-weight: 800; }
-        .container { max-width: 700px; margin: 14px auto; padding: 0 12px; display: flex; flex-direction: column; gap: 14px; }
-        .card { background: white; border-radius: 16px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-        .card-title { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 10px; }
-        
-        .decision-card { border-top: 5px solid #2563eb; text-align: center; }
-        .race-title-badge { display: inline-block; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 6px; }
-        .top-numbers { font-size: 46px; font-weight: 900; color: #0f172a; margin: 4px 0; letter-spacing: 3px; }
-        .badge { display: inline-block; font-size: 16px; font-weight: 800; padding: 8px 22px; border-radius: 50px; margin-top: 4px; }
-        .badge-wait { background: #f1f5f9; color: #64748b; }
-        .badge-bet { background: #dcfce7; color: #15803d; border: 2px solid #86efac; }
-        .badge-nobet { background: #fee2e2; color: #b91c1c; border: 2px solid #fca5a5; }
-        .gap-info { font-size: 13px; color: #475569; margin-top: 8px; font-weight: 600; }
-
-        textarea { width: 100%; height: 110px; padding: 12px; border-radius: 10px; border: 2px solid #cbd5e1; font-size: 13px; background: #f8fafc; direction: ltr; }
-        textarea:focus { border-color: #059669; outline: none; }
-        .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 10px; }
-        .btn:active { opacity: 0.85; }
-        .btn-success { background: #059669; color: white; }
-        .btn-clear { background: #e2e8f0; color: #334155; font-size: 14px; padding: 10px; }
-        .btn-primary { background: #2563eb; color: white; }
-        .btn-dark { background: #1e293b; color: white; }
-
-        .row-controls { display: flex; gap: 8px; flex-wrap: wrap; }
-        select, input[type="date"] { flex: 1; min-width: 90px; padding: 11px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14px; font-weight: 700; background: #f8fafc; }
-        .status-msg { font-size: 13px; margin-top: 10px; font-weight: 700; text-align: center; padding: 10px; border-radius: 8px; }
-
-        .table-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: center; }
-        th { background: #f1f5f9; color: #334155; padding: 9px 4px; border-bottom: 2px solid #cbd5e1; }
-        td { padding: 8px 4px; border-bottom: 1px solid #e2e8f0; }
-        tr.top-row { background-color: #f0fdf4; font-weight: 700; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحلل الذكي للسباقات</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+body { background-color: #f0f4f8; color: #1e293b; padding-bottom: 40px; }
+header { background: #0f172a; color: white; padding: 16px; text-align: center; }
+header h1 { font-size: 19px; font-weight: bold; }
+.container { max-width: 700px; margin: 14px auto; padding: 0 12px; display: flex; flex-direction: column; gap: 14px; }
+.card { background: white; border-radius: 14px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid #cbd5e1; }
+.card-title { font-size: 15px; font-weight: bold; color: #0f172a; margin-bottom: 10px; }
+.decision-card { border-top: 5px solid #2563eb; text-align: center; }
+.race-badge { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 20px; margin-bottom: 6px; }
+.top-nums { font-size: 46px; font-weight: 900; color: #0f172a; margin: 6px 0; letter-spacing: 3px; }
+.badge { display: inline-block; font-size: 16px; font-weight: bold; padding: 8px 22px; border-radius: 50px; margin-top: 4px; }
+.badge-wait { background: #f1f5f9; color: #64748b; }
+.badge-bet { background: #dcfce7; color: #15803d; border: 2px solid #86efac; }
+.badge-nobet { background: #fee2e2; color: #b91c1c; border: 2px solid #fca5a5; }
+.gap-info { font-size: 13px; color: #475569; margin-top: 8px; font-weight: bold; }
+textarea { width: 100%; height: 110px; padding: 12px; border-radius: 10px; border: 2px solid #94a3b8; font-size: 13px; background: #f8fafc; direction: ltr; }
+.btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+.btn-success { background: #059669; color: white; }
+.btn-clear { background: #e2e8f0; color: #334155; font-size: 14px; padding: 10px; }
+.btn-primary { background: #2563eb; color: white; }
+.row-controls { display: flex; gap: 8px; }
+select, input[type="date"] { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14px; font-weight: bold; }
+.status-msg { font-size: 13px; margin-top: 10px; font-weight: bold; text-align: center; padding: 10px; border-radius: 8px; background: #f1f5f9; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: center; }
+th { background: #f1f5f9; padding: 8px 4px; border-bottom: 2px solid #cbd5e1; }
+td { padding: 8px 4px; border-bottom: 1px solid #e2e8f0; }
+tr.top-row { background-color: #dcfce7; font-weight: bold; }
+</style>
 </head>
 <body>
 
 <header>
-    <h1>🏇 المحلل الذكي للسباقات (Geny & PMU Pro)</h1>
+    <h1>🏇 المحلل الذكي للسباقات (Geny Pro)</h1>
 </header>
 
 <div class="container">
 
-    <!-- بطاقة القرار -->
     <div class="card decision-card" id="top-card">
-        <div id="race-label" class="race-title-badge">في انتظار لصق بيانات السباق</div>
-        <div id="top-numbers" class="top-numbers">-- - --</div>
-        <div id="decision-badge" class="badge badge-wait">الصق صفحة Geny بالأسفل</div>
+        <div id="race-label" class="race-badge">جاهز للعمل</div>
+        <div id="top-numbers" class="top-nums">-- - --</div>
+        <div id="decision-badge" class="badge badge-wait">الصق نص السباق بالأسفل</div>
         <div id="gap-info" class="gap-info"></div>
     </div>
 
-    <!-- 1. اللصق الذكي المخصص لـ Geny و Zone-Turf -->
     <div class="card">
-        <div class="card-title">📋 1. اللصق الذكي السريع (انسخ صفحة Geny بالكامل والصقها هنا)</div>
-        <textarea id="paste-box" placeholder="اضغط مطولاً هنا واختر لصق (Paste)..."></textarea>
-        <button type="button" class="btn btn-success" onclick="parseGenyText()">⚡ تحليل السباق واستخراج القرار الآن</button>
-        <button type="button" class="btn btn-clear" onclick="document.getElementById('paste-box').value='';">🗑️ مسح المربع</button>
+        <div class="card-title">📋 1. اللصق الذكي (انسخ صفحة Geny والصقها هنا)</div>
+        <textarea id="paste-box" oninput="checkInputLength()" placeholder="اضغط مطولاً هنا واختر لصق (Paste)..."></textarea>
+        <div id="live-counter" style="font-size:12px; color:#64748b; margin-top:4px;">حالة المربع: فارغ</div>
+        <button type="button" class="btn btn-success" id="btn-analyze">⚡ تحليل السباق واستخراج القرار الآن</button>
+        <button type="button" class="btn btn-clear" id="btn-clear">🗑️ مسح المربع</button>
         <div id="paste-status" class="status-msg" style="display:none;"></div>
     </div>
 
-    <!-- جدول النتائج -->
     <div class="card" id="results-section" style="display:none;">
         <div class="card-title">🏆 الترتيب النهائي حسب معادلة القوة</div>
         <div class="table-wrap">
@@ -88,9 +79,8 @@
         </div>
     </div>
 
-    <!-- 2. الجلب الآلي من PMU -->
     <div class="card">
-        <div class="card-title">📡 2. الجلب الآلي البديل (PMU API)</div>
+        <div class="card-title">📡 2. الجلب الآلي (PMU)</div>
         <div class="row-controls">
             <input type="date" id="race-date">
             <select id="reunion-select">
@@ -98,7 +88,6 @@
                 <option value="2" selected>R2</option>
                 <option value="3">R3</option>
                 <option value="4">R4</option>
-                <option value="5">R5</option>
             </select>
             <select id="course-select">
                 <option value="1" selected>C1</option>
@@ -108,97 +97,124 @@
                 <option value="5">C5</option>
                 <option value="6">C6</option>
                 <option value="7">C7</option>
-                <option value="8">C8</option>
             </select>
         </div>
-        <button type="button" class="btn btn-primary" onclick="fetchPMURace()">🔄 جلب من PMU</button>
+        <button type="button" class="btn btn-primary" id="btn-pmu">🔄 جلب من PMU</button>
         <div id="api-status" class="status-msg" style="display:none;"></div>
     </div>
 
 </div>
 
 <script>
-    document.getElementById('race-date').valueAsDate = new Date();
-    let horses = [];
-    let currentRaceInfo = "";
+document.getElementById('race-date').valueAsDate = new Date();
 
-    function showBoxStatus(boxId, msg, isError = false) {
-        const el = document.getElementById(boxId);
-        el.style.display = 'block';
-        el.style.backgroundColor = isError ? '#fee2e2' : '#dcfce7';
-        el.style.color = isError ? '#b91c1c' : '#15803d';
-        el.textContent = msg;
+function checkInputLength() {
+    var txt = document.getElementById('paste-box').value;
+    document.getElementById('live-counter').textContent = 'تم إدخال ' + txt.length + ' حرفاً';
+}
+
+document.getElementById('btn-clear').addEventListener('click', function() {
+    document.getElementById('paste-box').value = '';
+    document.getElementById('live-counter').textContent = 'حالة المربع: فارغ';
+    document.getElementById('paste-status').style.display = 'none';
+});
+
+document.getElementById('btn-analyze').addEventListener('click', function() {
+    var rawText = document.getElementById('paste-box').value;
+    var statusEl = document.getElementById('paste-status');
+    
+    if (!rawText || rawText.trim().length < 10) {
+        statusEl.style.display = 'block';
+        statusEl.style.backgroundColor = '#fee2e2';
+        statusEl.style.color = '#b91c1c';
+        statusEl.textContent = '⚠️ المربع فارغ! الصق النص المنسوخ من Geny أولاً.';
+        return;
     }
 
-    // محلل مخصص لهيكلة موقع Geny بدقة 100%
-    function parseGenyText() {
-        const rawText = document.getElementById('paste-box').value;
-        if (!rawText || !rawText.trim()) {
-            return showBoxStatus('paste-status', '⚠️ المربع فارغ! الصق النص المنسوخ من Geny أولاً.', true);
+    var lines = rawText.split('\n');
+    var cleanLines = [];
+    for (var k = 0; k < lines.length; k++) {
+        var t = lines[k].trim();
+        if (t.length > 0) cleanLines.push(t);
+    }
+
+    var parsed = [];
+    var raceTitle = 'سباق Geny';
+
+    for (var i = 0; i < cleanLines.length; i++) {
+        var line = cleanLines[i];
+        if (line.indexOf('Prix ') === 0 && raceTitle === 'سباق Geny') {
+            raceTitle = line;
+        }
+        if (line.indexOf('PRONOSTIC') !== -1 || line.indexOf('Synthèse') !== -1) {
+            break;
         }
 
-        const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
-        const parsed = [];
+        var num = parseInt(line, 10);
+        if (!isNaN(num) && String(num) === line && num >= 1 && num <= 24) {
+            if (i + 2 < cleanLines.length && cleanLines[i + 1] === 'Casaque') {
+                var name = cleanLines[i + 2];
+                var jockey = (i + 3 < cleanLines.length) ? cleanLines[i + 3] : '-';
+                var trainer = (i + 4 < cleanLines.length) ? cleanLines[i + 4] : '-';
+                var musique = 'Inédit';
+                var cote = 15.0;
+                var shoe = 'F';
+                var cotesList = [];
 
-        // استخراج عنوان السباق من النص إن وجد
-        let raceTitle = "سباق Geny";
-        for (let i = 0; i < Math.min(lines.length, 30); i++) {
-            if (/^Prix\s+/i.test(lines[i])) {
-                raceTitle = lines[i];
-                break;
-            }
-        }
-
-        // البحث عن نمط Geny: رقم الحصان -> Casaque -> اسم الحصان -> الفارس -> المدرب -> الموسيقى -> النسبة
-        for (let i = 0; i < lines.length; i++) {
-            if (/^\d{1,2}$/.test(lines[i])) {
-                const num = parseInt(lines[i]);
-                // التوقف عند الوصول لقسم الترشيحات (PRONOSTIC) حتى لا تتكرر الخيول
-                if (i > 0 && /PRONOSTIC|SÉLECTIONS|Synthèse/i.test(lines[i - 1])) break;
-
-                if (num >= 1 && num <= 24 && i + 2 < lines.length && lines[i + 1] === 'Casaque') {
-                    const name = lines[i + 2];
-                    const jockey = (i + 3 < lines.length) ? lines[i + 3] : '-';
-                    const trainer = (i + 4 < lines.length) ? lines[i + 4] : '-';
-
-                    // البحث في الأسطر الـ 8 التالية عن الأداء (Musique) والنسبة (Cote)
-                    let musique = 'Inédit';
-                    let cote = 15.0;
-                    let shoe = 'F';
-                    let foundCotes = [];
-
-                    for (let j = i + 3; j < Math.min(i + 12, lines.length); j++) {
-                        const val = lines[j];
-                        // التوقف إذا وصلنا للحصان التالي
-                        if (/^\d{1,2}$/.test(val) && lines[j + 1] === 'Casaque') break;
-
-                        if (/Inédit|(\d+[phca]\d+)/i.test(val)) {
+                for (var j = i + 3; j < Math.min(i + 12, cleanLines.length); j++) {
+                    var val = cleanLines[j];
+                    var nextNum = parseInt(val, 10);
+                    if (!isNaN(nextNum) && String(nextNum) === val && cleanLines[j + 1] === 'Casaque') {
+                        break;
+                    }
+                    if (val === 'Inédit' || val.indexOf('p') !== -1 || val.indexOf('a') !== -1 || val.indexOf('h') !== -1) {
+                        if (val.length <= 25 && val.indexOf('kg') === -1 && val.indexOf(' ') === -1) {
                             musique = val;
                         }
-                        if (/\b(D4|DA|DP)\b/i.test(val)) {
-                            shoe = val.toUpperCase();
-                        }
-                        // التقاط الأرقام العشرية أو الصحيحة للنسبة (Cote)
-                        if (/^\d{1,3}([.,]\d{1,2})?$/.test(val) && !/kg$/i.test(val)) {
-                            const numVal = parseFloat(val.replace(',', '.'));
-                            if (numVal >= 1.1 && numVal <= 150) {
-                                foundCotes.push(numVal);
-                            }
-                        }
                     }
+                    if (val === 'D4' || val === 'DA' || val === 'DP') {
+                        shoe = val;
+                    }
+                    var cleanNumStr = val.replace(',', '.');
+                    var floatVal = parseFloat(cleanNumStr);
+                    if (!isNaN(floatVal) && val.indexOf('kg') === -1 && floatVal >= 1.1 && floatVal <= 150) {
+                        cotesList.push(floatVal);
+                    }
+                }
 
-                    if (foundCotes.length > 0) {
-                        cote = foundCotes[foundCotes.length - 1]; // آخر نسبة محدثة
-                    }
+                if (cotesList.length > 0) {
+                    cote = cotesList[cotesList.length - 1];
+                }
 
-                    if (!parsed.some(h => h.num === num)) {
-                        parsed.push({ num, name, jockey, trainer, musique, shoe, cote });
-                    }
+                var exists = false;
+                for (var m = 0; m < parsed.length; m++) {
+                    if (parsed[m].num === num) exists = true;
+                }
+                if (!exists) {
+                    parsed.push({ num: num, name: name, jockey: jockey, trainer: trainer, musique: musique, shoe: shoe, cote: cote });
                 }
             }
         }
+    }
 
-        if (parsed.length < 2) {
-            return showBoxStatus('paste-status', '⚠️ لم يتم العثور على جدول الخيول. تأكد من نسخ صفحة Partants من موقع Geny.', true);
-        }
+    if (parsed.length < 2) {
+        statusEl.style.display = 'block';
+        statusEl.style.backgroundColor = '#fee2e2';
+        statusEl.style.color = '#b91c1c';
+        statusEl.textContent = '⚠️ لم يتم العثور على جدول الخيول (تأكد أنك نسخت صفحة Partants من Geny).';
+        return;
+    }
+
+    statusEl.style.display = 'block';
+    statusEl.style.backgroundColor = '#dcfce7';
+    statusEl.style.color = '#15803d';
+    statusEl.textContent = '✅ تم استخراج وتحليل ' + parsed.length + ' حصاناً بنجاح!';
+
+    calculateAndRender(parsed, raceTitle);
+});
+
+function calculateAndRender(horsesList, raceTitle) {
+    for (var i = 0; i < horsesList.length; i++) {
+        var h = horsesList[i];
+        var score = 0;
 
