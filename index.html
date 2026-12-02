@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحلل الذكي للسباقات - النسخة السريعة</title>
+    <script src="https://tailwindcss.com"></script>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background-color: #f1f5f9; }
+    </style>
+</head>
+<body class="pb-10">
+
+    <!-- الشريط العلوي -->
+    <header class="bg-slate-900 text-white p-4 shadow-lg">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="text-lg md:text-xl font-bold">🏇 المحلل الذكي للسباقات (Pro)</h1>
+            <span id="current-date" class="text-xs text-slate-300"></span>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4 space-y-6">
+
+        <!-- بطاقة القرار النهائي -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-blue-600 text-center">
+            <p class="text-gray-500 text-sm font-semibold">خلاصة التحليل للسباق الحالي (أقوى رقمين)</p>
+            <div id="top-numbers" class="text-5xl font-black text-slate-800 my-3 tracking-wider">-- - --</div>
+            <div id="decision-badge" class="inline-block text-lg font-bold px-6 py-2 rounded-full bg-gray-100 text-gray-600">
+                في انتظار التحليل...
+            </div>
+            <p id="gap-info" class="text-xs text-gray-500 mt-3"></p>
+        </div>
+
+        <!-- أزرار التحكم -->
+        <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="runAnalysis()" class="bg-blue-600 hover:bg-blue-700 active:scale-95 transition text-white font-bold px-6 py-3 rounded-xl shadow-md">
+                ⚡ تشغيل التحليل الدقيق الآن
+            </button>
+            <button onclick="addRow()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition text-white font-bold px-5 py-3 rounded-xl shadow-md">
+                ➕ إضافة حصان
+            </button>
+        </div>
+
+        <!-- إدخال وتعديل بيانات السباق -->
+        <div class="bg-white rounded-2xl p-4 shadow-md overflow-x-auto">
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-base font-bold text-slate-700">📋 بيانات الخيول (يمكنك التعديل مباشرة)</h2>
+                <span class="text-xs text-gray-400">اسحب الجدول يميناً ويساراً</span>
+            </div>
+            <table class="w-full text-sm text-center border-collapse">
+                <thead>
+                    <tr class="bg-slate-100 text-slate-700 border-b">
+                        <th class="p-2">الرقم</th>
+                        <th class="p-2">الحصان</th>
+                        <th class="p-2">التنعيل</th>
+                        <th class="p-2">نسبة الفارس%</th>
+                        <th class="p-2">نسبة المدرب%</th>
+                        <th class="p-2">الجائزة (€)</th>
+                        <th class="p-2">النسبة (Cote)</th>
+                        <th class="p-2">حذف</th>
+                    </tr>
+                </thead>
+                <tbody id="input-table-body"></tbody>
+            </table>
+        </div>
+
+        <!-- جدول النتائج المرتبة -->
+        <div id="results-card" class="hidden bg-white rounded-2xl p-4 shadow-md overflow-x-auto">
+            <h2 class="text-base font-bold text-slate-700 mb-3">🏆 الترتيب النهائي حسب النقاط</h2>
+            <table class="w-full text-sm text-center border-collapse">
+                <thead>
+                    <tr class="bg-blue-50 text-blue-900 border-b">
+                        <th class="p-2">المركز</th>
+                        <th class="p-2">الرقم</th>
+                        <th class="p-2">الحصان</th>
+                        <th class="p-2">التنعيل</th>
+                        <th class="p-2">النسبة</th>
+                        <th class="p-2">النقاط</th>
+                    </tr>
+                </thead>
+                <tbody id="results-table-body"></tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <script>
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('ar-MA');
+
+        // بيانات تجريبية جاهزة
+        let horses = [
+            { num: 9, name: 'OLDHAM', shoe: 'D4', driver: 24, trainer: 22, alloc: 45000, cote: 4.2 },
+            { num: 4, name: 'OH FAMILY', shoe: 'DA', driver: 21, trainer: 18, alloc: 45000, cote: 6.5 },
+            { num: 8, name: 'OASIS DU CHOQUEL', shoe: 'F', driver: 16, trainer: 14, alloc: 45000, cote: 14.0 },
+            { num: 7, name: 'ORFEE ROSA', shoe: 'DP', driver: 15, trainer: 12, alloc: 45000, cote: 11.0 }
+        ];
+
+        function renderInputs() {
+            const tbody = document.getElementById('input-table-body');
+            tbody.innerHTML = horses.map((h, i) => `
+                <tr class="border-b hover:bg-slate-50">
+                    <td class="p-1"><input type="number" value="${h.num}" onchange="horses[${i}].num = +this.value" class="w-12 p-1 border rounded text-center font-bold"></td>
+                    <td class="p-1"><input type="text" value="${h.name}" onchange="horses[${i}].name = this.value" class="w-28 p-1 border rounded text-center"></td>
+                    <td class="p-1">
+                        <select onchange="horses[${i}].shoe = this.value" class="p-1 border rounded bg-white">
+                            <option value="D4" ${h.shoe==='D4'?'selected':''}>D4</option>
+                            <option value="DA" ${h.shoe==='DA'?'selected':''}>DA</option>
+                            <option value="DP" ${h.shoe==='DP'?'selected':''}>DP</option>
+                            <option value="F" ${h.shoe==='F'?'selected':''}>F</option>
+                        </select>
+                    </td>
+                    <td class="p-1"><input type="number" value="${h.driver}" onchange="horses[${i}].driver = +this.value" class="w-14 p-1 border rounded text-center"></td>
+                    <td class="p-1"><input type="number" value="${h.trainer}" onchange="horses[${i}].trainer = +this.value" class="w-14 p-1 border rounded text-center"></td>
+                    <td class="p-1"><input type="number" value="${h.alloc}" onchange="horses[${i}].alloc = +this.value" class="w-20 p-1 border rounded text-center"></td>
+                    <td class="p-1"><input type="number" step="0.1" value="${h.cote}" onchange="horses[${i}].cote = +this.value" class="w-16 p-1 border rounded text-center"></td>
+                    <td class="p-1"><button onclick="removeRow(${i})" class="text-red-500 font-bold px-2">✖</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function addRow() {
+            horses.push({ num: horses.length + 1, name: 'CHEVAL', shoe: 'D4', driver: 15, trainer: 15, alloc: 30000, cote: 5.0 });
+            renderInputs();
+        }
+
+        function removeRow(index) {
+            horses.splice(index, 1);
+            renderInputs();
+        }
+
+        function runAnalysis() {
+            if (horses.length < 2) return alert('يرجى إدخال حصانين على الأقل');
+
+            const scored = horses.map(h => {
+                let score = 0;
+                if (h.shoe === 'D4') score += 35;
+                else if (h.shoe === 'DA' || h.shoe === 'DP') score += 20;
+
+                if (h.alloc >= 40000) score += 25;
+                else if (h.alloc >= 25000) score += 15;
+
+                const harmony = (h.driver > 15 && h.trainer > 15) ? 15 : 0;
+                score += (h.driver * 0.8) + (h.trainer * 0.7) + harmony;
+
+                if (h.cote >= 3.0 && h.cote <= 12.0) score += 20;
+                else if (h.cote < 3.0) score += 10;
+
+                return { ...h, score: Math.round(score * 10) / 10 };
+            });
+
+            scored.sort((a, b) => b.score - a.score);
+
+            const top1 = scored[0];
+            const top2 = scored[1];
+            const thirdScore = scored[2] ? scored[2].score : 0;
+            const gap = Math.round((top1.score - thirdScore) * 10) / 10;
+
+            document.getElementById('top-numbers').textContent = `${top1.num} - ${top2.num}`;
+            
+            const badge = document.getElementById('decision-badge');
+            if (gap >= 18.0 && top1.score >= 75.0) {
+                badge.textContent = 'راهن (BET) ✅';
+                badge.className = 'inline-block text-lg font-bold px-6 py-2 rounded-full bg-green-100 text-green-700';
+            } else {
+                badge.textContent = 'لا تراهن (DO NOT BET) 🛑';
+                badge.className = 'inline-block text-lg font-bold px-6 py-2 rounded-full bg-red-100 text-red-700';
+            }
+
+            document.getElementById('gap-info').textContent = `فارق القوة عن المركز الثالث: +${gap} نقطة`;
+
+            const resBody = document.getElementById('results-table-body');
+            resBody.innerHTML = scored.map((h, idx) => `
+                <tr class="border-b ${idx < 2 ? 'bg-green-50 font-bold' : ''}">
+                    <td class="p-2">${idx + 1}</td>
+                    <td class="p-2 text-blue-700">${h.num}</td>
+                    <td class="p-2">${h.name}</td>
+                    <td class="p-2">${h.shoe}</td>
+                    <td class="p-2">${h.cote}</td>
+                    <td class="p-2 font-black">${h.score}</td>
+                </tr>
+            `).join('');
+
+            document.getElementById('results-card').classList.remove('hidden');
+        }
+
+        renderInputs();
+    </script>
+</body>
+</html>
