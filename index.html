@@ -3,96 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>المحلل الذكي للسباقات - Pro Live</title>
+    <title>المحلل الذكي للسباقات - Geny & PMU Pro</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
         body { background-color: #f0f4f8; color: #1e293b; padding-bottom: 40px; }
         header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: white; padding: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-        header h1 { font-size: 20px; font-weight: 800; }
-        .container { max-width: 700px; margin: 16px auto; padding: 0 12px; display: flex; flex-direction: column; gap: 16px; }
-        .card { background: white; border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-        .card-title { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 12px; }
+        header h1 { font-size: 19px; font-weight: 800; }
+        .container { max-width: 700px; margin: 14px auto; padding: 0 12px; display: flex; flex-direction: column; gap: 14px; }
+        .card { background: white; border-radius: 16px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+        .card-title { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 10px; }
         
         .decision-card { border-top: 5px solid #2563eb; text-align: center; }
-        .race-title-badge { display: inline-block; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 8px; }
-        .top-numbers { font-size: 46px; font-weight: 900; color: #0f172a; margin: 6px 0; letter-spacing: 3px; }
-        .badge { display: inline-block; font-size: 17px; font-weight: 800; padding: 8px 24px; border-radius: 50px; margin-top: 4px; }
+        .race-title-badge { display: inline-block; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 6px; }
+        .top-numbers { font-size: 46px; font-weight: 900; color: #0f172a; margin: 4px 0; letter-spacing: 3px; }
+        .badge { display: inline-block; font-size: 16px; font-weight: 800; padding: 8px 22px; border-radius: 50px; margin-top: 4px; }
         .badge-wait { background: #f1f5f9; color: #64748b; }
         .badge-bet { background: #dcfce7; color: #15803d; border: 2px solid #86efac; }
         .badge-nobet { background: #fee2e2; color: #b91c1c; border: 2px solid #fca5a5; }
-        .gap-info { font-size: 13px; color: #475569; margin-top: 10px; font-weight: 600; }
+        .gap-info { font-size: 13px; color: #475569; margin-top: 8px; font-weight: 600; }
 
-        .row-controls { display: flex; gap: 8px; flex-wrap: wrap; }
-        select, input[type="date"] { flex: 1; min-width: 90px; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14px; font-weight: 700; background: #f8fafc; }
+        textarea { width: 100%; height: 110px; padding: 12px; border-radius: 10px; border: 2px solid #cbd5e1; font-size: 13px; background: #f8fafc; direction: ltr; }
+        textarea:focus { border-color: #059669; outline: none; }
         .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 10px; }
         .btn:active { opacity: 0.85; }
-        .btn-primary { background: #2563eb; color: white; }
         .btn-success { background: #059669; color: white; }
-        .btn-warning { background: #d97706; color: white; }
+        .btn-clear { background: #e2e8f0; color: #334155; font-size: 14px; padding: 10px; }
+        .btn-primary { background: #2563eb; color: white; }
         .btn-dark { background: #1e293b; color: white; }
 
-        textarea { width: 100%; height: 100px; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 13px; background: #f8fafc; direction: ltr; }
+        .row-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+        select, input[type="date"] { flex: 1; min-width: 90px; padding: 11px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14px; font-weight: 700; background: #f8fafc; }
         .status-msg { font-size: 13px; margin-top: 10px; font-weight: 700; text-align: center; padding: 10px; border-radius: 8px; }
 
         .table-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; }
-        th { background: #f1f5f9; color: #334155; padding: 10px 6px; border-bottom: 2px solid #cbd5e1; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: center; }
+        th { background: #f1f5f9; color: #334155; padding: 9px 4px; border-bottom: 2px solid #cbd5e1; }
         td { padding: 8px 4px; border-bottom: 1px solid #e2e8f0; }
         tr.top-row { background-color: #f0fdf4; font-weight: 700; }
-        td input, td select { width: 100%; padding: 6px; font-size: 13px; text-align: center; border: 1px solid #cbd5e1; border-radius: 6px; }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>🏇 المحلل الذكي للسباقات (Pro Live)</h1>
+    <h1>🏇 المحلل الذكي للسباقات (Geny & PMU Pro)</h1>
 </header>
 
 <div class="container">
 
     <!-- بطاقة القرار -->
-    <div class="card decision-card">
-        <div id="race-label" class="race-title-badge">في انتظار اختيار السباق</div>
+    <div class="card decision-card" id="top-card">
+        <div id="race-label" class="race-title-badge">في انتظار لصق بيانات السباق</div>
         <div id="top-numbers" class="top-numbers">-- - --</div>
-        <div id="decision-badge" class="badge badge-wait">اختر طريقة الإدخال بالأسفل</div>
+        <div id="decision-badge" class="badge badge-wait">الصق صفحة Geny بالأسفل</div>
         <div id="gap-info" class="gap-info"></div>
     </div>
 
-    <!-- 1. الجلب الآلي المباشر -->
+    <!-- 1. اللصق الذكي المخصص لـ Geny و Zone-Turf -->
     <div class="card">
-        <div class="card-title">📡 1. الجلب الآلي المباشر (PMU)</div>
-        <div class="row-controls">
-            <input type="date" id="race-date">
-            <select id="reunion-select">
-                <option value="1">R1 (الاجتماع 1)</option>
-                <option value="2">R2 (الاجتماع 2)</option>
-                <option value="3">R3 (الاجتماع 3)</option>
-                <option value="4">R4 (الاجتماع 4)</option>
-                <option value="5">R5 (الاجتماع 5)</option>
-                <option value="6">R6 (الاجتماع 6)</option>
-            </select>
-            <select id="course-select">
-                <option value="1">C1 (السباق 1)</option>
-                <option value="2">C2 (السباق 2)</option>
-                <option value="3">C3 (السباق 3)</option>
-                <option value="4">C4 (السباق 4)</option>
-                <option value="5">C5 (السباق 5)</option>
-                <option value="6">C6 (السباق 6)</option>
-                <option value="7">C7 (السباق 7)</option>
-                <option value="8">C8 (السباق 8)</option>
-            </select>
-        </div>
-        <button type="button" class="btn btn-primary" onclick="fetchPMURace()">⚡ جلب وتحليل السباق آلياً</button>
-        <div id="api-status" class="status-msg" style="display:none;"></div>
-    </div>
-
-    <!-- 2. اللصق الذكي المطور للهاتف -->
-    <div class="card">
-        <div class="card-title">📋 2. اللصق الذكي (يدعم نسخ الهاتف من Geny و Zone-Turf)</div>
-        <textarea id="paste-box" placeholder="انسخ صفحة السباق من Geny أو Zone-Turf والصقها هنا..."></textarea>
-        <button type="button" class="btn btn-success" onclick="parsePastedText()">🔍 استخراج وتحليل النص الملصق</button>
+        <div class="card-title">📋 1. اللصق الذكي السريع (انسخ صفحة Geny بالكامل والصقها هنا)</div>
+        <textarea id="paste-box" placeholder="اضغط مطولاً هنا واختر لصق (Paste)..."></textarea>
+        <button type="button" class="btn btn-success" onclick="parseGenyText()">⚡ تحليل السباق واستخراج القرار الآن</button>
+        <button type="button" class="btn btn-clear" onclick="document.getElementById('paste-box').value='';">🗑️ مسح المربع</button>
         <div id="paste-status" class="status-msg" style="display:none;"></div>
-        <button type="button" class="btn btn-warning" onclick="loadDemoRace()">🧪 اختبار فوري ببيانات سباق Quinté</button>
     </div>
 
     <!-- جدول النتائج -->
@@ -102,10 +74,11 @@
             <table>
                 <thead>
                     <tr>
-                        <th>المركز</th>
+                        <th>#</th>
                         <th>الرقم</th>
                         <th>الحصان</th>
-                        <th>التنعيل</th>
+                        <th>الفارس</th>
+                        <th>الأداء</th>
                         <th>النسبة</th>
                         <th>النقاط</th>
                     </tr>
@@ -115,25 +88,31 @@
         </div>
     </div>
 
-    <!-- جدول التعديل اليدوي -->
-    <div class="card" id="edit-section" style="display:none;">
-        <div class="card-title">⚙️ تعديل البيانات يدوياً (اختياري)</div>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>رقم</th>
-                        <th>الحصان</th>
-                        <th>تنعيل</th>
-                        <th>فارس%</th>
-                        <th>مدرب%</th>
-                        <th>نسبة</th>
-                    </tr>
-                </thead>
-                <tbody id="input-tbody"></tbody>
-            </table>
+    <!-- 2. الجلب الآلي من PMU -->
+    <div class="card">
+        <div class="card-title">📡 2. الجلب الآلي البديل (PMU API)</div>
+        <div class="row-controls">
+            <input type="date" id="race-date">
+            <select id="reunion-select">
+                <option value="1">R1</option>
+                <option value="2" selected>R2</option>
+                <option value="3">R3</option>
+                <option value="4">R4</option>
+                <option value="5">R5</option>
+            </select>
+            <select id="course-select">
+                <option value="1" selected>C1</option>
+                <option value="2">C2</option>
+                <option value="3">C3</option>
+                <option value="4">C4</option>
+                <option value="5">C5</option>
+                <option value="6">C6</option>
+                <option value="7">C7</option>
+                <option value="8">C8</option>
+            </select>
         </div>
-        <button type="button" class="btn btn-dark" onclick="runAnalysis()">🔄 إعادة حساب التعديلات</button>
+        <button type="button" class="btn btn-primary" onclick="fetchPMURace()">🔄 جلب من PMU</button>
+        <div id="api-status" class="status-msg" style="display:none;"></div>
     </div>
 
 </div>
@@ -151,53 +130,75 @@
         el.textContent = msg;
     }
 
-    // 1. الجلب الآلي مع مسارات بديلة متعددة
-    async function fetchPMURace() {
-        const dateVal = document.getElementById('race-date').value;
-        const rNum = document.getElementById('reunion-select').value;
-        const cNum = document.getElementById('course-select').value;
+    // محلل مخصص لهيكلة موقع Geny بدقة 100%
+    function parseGenyText() {
+        const rawText = document.getElementById('paste-box').value;
+        if (!rawText || !rawText.trim()) {
+            return showBoxStatus('paste-status', '⚠️ المربع فارغ! الصق النص المنسوخ من Geny أولاً.', true);
+        }
 
-        if (!dateVal) return showBoxStatus('api-status', '⚠️ اختر التاريخ أولاً', true);
-        const parts = dateVal.split('-');
-        const pmuDate = `${parts[2]}${parts[1]}${parts[0]}`;
+        const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+        const parsed = [];
 
-        showBoxStatus('api-status', '⏳ جاري الاتصال وسحب بيانات السباق...');
+        // استخراج عنوان السباق من النص إن وجد
+        let raceTitle = "سباق Geny";
+        for (let i = 0; i < Math.min(lines.length, 30); i++) {
+            if (/^Prix\s+/i.test(lines[i])) {
+                raceTitle = lines[i];
+                break;
+            }
+        }
 
-        const targetUrl = `https://pmu.fr{pmuDate}/R${rNum}/C${cNum}/participants`;
-        const endpoints = [
-            targetUrl,
-            `https://codetabs.com{encodeURIComponent(targetUrl)}`,
-            `https://allorigins.win{encodeURIComponent(targetUrl)}`
-        ];
+        // البحث عن نمط Geny: رقم الحصان -> Casaque -> اسم الحصان -> الفارس -> المدرب -> الموسيقى -> النسبة
+        for (let i = 0; i < lines.length; i++) {
+            if (/^\d{1,2}$/.test(lines[i])) {
+                const num = parseInt(lines[i]);
+                // التوقف عند الوصول لقسم الترشيحات (PRONOSTIC) حتى لا تتكرر الخيول
+                if (i > 0 && /PRONOSTIC|SÉLECTIONS|Synthèse/i.test(lines[i - 1])) break;
 
-        let data = null;
-        for (let url of endpoints) {
-            try {
-                const res = await fetch(url);
-                if (res.ok) {
-                    const json = await res.json();
-                    if (json && json.participants) {
-                        data = json;
-                        break;
+                if (num >= 1 && num <= 24 && i + 2 < lines.length && lines[i + 1] === 'Casaque') {
+                    const name = lines[i + 2];
+                    const jockey = (i + 3 < lines.length) ? lines[i + 3] : '-';
+                    const trainer = (i + 4 < lines.length) ? lines[i + 4] : '-';
+
+                    // البحث في الأسطر الـ 8 التالية عن الأداء (Musique) والنسبة (Cote)
+                    let musique = 'Inédit';
+                    let cote = 15.0;
+                    let shoe = 'F';
+                    let foundCotes = [];
+
+                    for (let j = i + 3; j < Math.min(i + 12, lines.length); j++) {
+                        const val = lines[j];
+                        // التوقف إذا وصلنا للحصان التالي
+                        if (/^\d{1,2}$/.test(val) && lines[j + 1] === 'Casaque') break;
+
+                        if (/Inédit|(\d+[phca]\d+)/i.test(val)) {
+                            musique = val;
+                        }
+                        if (/\b(D4|DA|DP)\b/i.test(val)) {
+                            shoe = val.toUpperCase();
+                        }
+                        // التقاط الأرقام العشرية أو الصحيحة للنسبة (Cote)
+                        if (/^\d{1,3}([.,]\d{1,2})?$/.test(val) && !/kg$/i.test(val)) {
+                            const numVal = parseFloat(val.replace(',', '.'));
+                            if (numVal >= 1.1 && numVal <= 150) {
+                                foundCotes.push(numVal);
+                            }
+                        }
+                    }
+
+                    if (foundCotes.length > 0) {
+                        cote = foundCotes[foundCotes.length - 1]; // آخر نسبة محدثة
+                    }
+
+                    if (!parsed.some(h => h.num === num)) {
+                        parsed.push({ num, name, jockey, trainer, musique, shoe, cote });
                     }
                 }
-            } catch (e) {}
+            }
         }
 
-        if (!data || !data.participants || data.participants.length === 0) {
-            return showBoxStatus('api-status', '⚠️ لم يتم سحب البيانات آلياً (قد يكون السباق غير منشور أو محجوب). استخدم مربع "اللصق الذكي" بالأسفل بنسخ الصفحة من Geny!', true);
+        if (parsed.length < 2) {
+            return showBoxStatus('paste-status', '⚠️ لم يتم العثور على جدول الخيول. تأكد من نسخ صفحة Partants من موقع Geny.', true);
         }
 
-        horses = data.participants
-            .filter(p => p.statut === 'PARTANT')
-            .map(p => {
-                let shoe = 'F';
-                if (p.deferre === 'DEFERRE_ANTERIEURS_POSTERIEURS') shoe = 'D4';
-                else if (p.deferre === 'DEFERRE_ANTERIEURS') shoe = 'DA';
-                else if (p.deferre === 'DEFERRE_POSTERIEURS') shoe = 'DP';
-
-                let cote = 15.0;
-                if (p.dernierRapportDirect && p.dernierRapportDirect.rapport) {
-                    cote = parseFloat(p.dernierRapportDirect.rapport);
-                } else if (p.dernierRapportReference && p.dernierRapportReference.rapport) {
-                    cote = parseFloat(p.dernierRapportReference.rapport);
