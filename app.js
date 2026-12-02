@@ -1,10 +1,12 @@
 var currentH = [];
-var currentMeta = { name: '', track: '', alloc: 0, isPrestige: false, archiveNotes: [] };
+var currentMeta = { name: '', track: '', alloc: 0, type: '', isPrestige: false, archiveNotes: [] };
 var lastPick = null;
-var tracksList = ['Vincennes', 'Auteuil', 'Enghien', 'Longchamp', 'Chantilly', 'Deauville', 'Cagnes-sur-Mer', 'Saint-Cloud', 'Lyon-Parilly', 'Flemington', 'Randwick', 'Sha Tin', 'Ascot', 'Newmarket'];
-var prosList = ['Lefebvre', 'Cottin', 'Pitart', 'Raffin', 'Bazire', 'Abrivard', 'Giles', 'Charron', 'McDonald', 'Moore', 'Dettori', 'Purton', 'Bowman', 'Lane'];
+var tracksList = ['Vincennes', 'Auteuil', 'Enghien', 'Longchamp', 'Chantilly', 'Deauville', 'Cagnes-sur-Mer', 'Saint-Cloud', 'Lyon-Parilly', 'Bordeaux', 'Toulouse', 'Marseille', 'Flemington', 'Randwick', 'Sha Tin', 'Ascot', 'Newmarket'];
+var prosList = ['Lefebvre', 'Cottin', 'Pitart', 'Raffin', 'Bazire', 'Abrivard', 'Nivard', 'Rochard', 'Thomain', 'Mottier', 'Giles', 'Charron', 'McDonald', 'Moore', 'Dettori', 'Purton', 'Bowman', 'Lane'];
 
 function run() {
+  currentH = [];
+  lastPick = null;
   var s = document.getElementById('txt').value;
   if (!s || s.trim().length < 10) {
     alert('الرجاء لصق نص السباق في المربع أولاً');
@@ -22,23 +24,28 @@ function run() {
   var raceName = isGeny ? 'سباق Geny' : 'سباق Racing & Sports';
   var trackName = '';
   var allocVal = 0;
+  var raceType = 'Trot';
   var archiveList = [];
 
+  var headerText = L.slice(0, 25).join(' ');
   for (var tIdx = 0; tIdx < tracksList.length; tIdx++) {
-    if (s.indexOf(tracksList[tIdx]) !== -1) {
+    if (headerText.indexOf(tracksList[tIdx]) !== -1) {
       trackName = tracksList[tIdx];
       break;
     }
   }
 
-  var allocMatch = s.match(/(\d{2,3}\s?\d{3})\s*€/);
+  if (/Haies|Steeple|Cross/i.test(headerText)) raceType = 'Obstacles';
+  else if (/Plat/i.test(headerText)) raceType = 'Plat';
+
+  var allocMatch = headerText.match(/(\d{2,3}\s?\d{3})\s*€/);
   if (allocMatch) {
     allocVal = parseInt(allocMatch[1].replace(/\s/g, ''), 10);
   }
 
   var inArchive = false;
   for (var i = 0; i < L.length; i++) {
-    if (L[i].indexOf('Prix ') === 0 || L[i].indexOf('Race ') === 0) {
+    if ((L[i].indexOf('Prix ') === 0 || L[i].indexOf('Race ') === 0) && raceName.indexOf('سباق') === 0) {
       raceName = L[i].substring(0, 26);
     }
     if (L[i].indexOf('PASSÉ DE LA COURSE') !== -1) {
@@ -57,32 +64,42 @@ function run() {
 
   for (var i = 0; i < L.length; i++) {
     if (isGeny) {
-      if (L[i].indexOf('PRONOSTIC') !== -1) break;
+      if (L[i].indexOf('PRONOSTIC') !== -1 || L[i].indexOf('Bon à savoir') !== -1) break;
       var n = parseInt(L[i], 10);
       if (n >= 1 && n <= 24 && String(n) === L[i] && L[i + 1] === 'Casaque') {
         var nm = L[i + 2] || '';
         var jk = L[i + 3] || '';
         var tr = L[i + 4] || '';
         var mu = 'Inédit';
-        var ct = 15;
-        var cs = [];
-        for (var j = i + 3; j < Math.min(i + 12, L.length); j++) {
+        var ct = 18.0;
+        var shoe = 'F';
+        var cotesFound = [];
+
+        for (var j = i + 3; j < Math.min(i + 13, L.length); j++) {
           if (L[j + 1] === 'Casaque') break;
-          if (L[j] === 'Inédit' || /[0-9][pahc]/.test(L[j])) {
-            mu = L[j];
+          if (L[j] === 'Inédit' || /[0-9Atd][pahc]/i.test(L[j])) {
+            if (L[j].indexOf(' ') === -1 && L[j].indexOf('kg') === -1) mu = L[j];
           }
-          var v = parseFloat(L[j].replace(',', '.'));
-          if (!isNaN(v) && L[j].indexOf('kg') === -1 && v >= 1.1 && v <= 150) {
-            cs.push(v);
+          if (L[j] === 'D4' || L[j] === 'DA' || L[j] === 'DP') {
+            shoe = L[j];
+          }
+          // التقاط النسبة بدقة (تجنب المسافات مثل 2 700m والأوزان مثل 68kg)
+          if (/^\d{1,3}([.,]\d{1,2})?$/.test(L[j])) {
+            var v = parseFloat(L[j].replace(',', '.'));
+            if (v >= 1.2 && v <= 150) {
+              cotesFound.push(v);
+            }
           }
         }
-        if (cs.length > 0) ct = cs[cs.length - 1];
+        if (cotesFound.length > 0) {
+          ct = cotesFound[cotesFound.length - 1];
+        }
         var exists = false;
         for (var x = 0; x < H.length; x++) {
           if (H[x].n === n) exists = true;
         }
         if (!exists) {
-          H.push({ n: n, nm: nm, jk: jk, tr: tr, mu: mu, ct: ct, bonus: false });
+          H.push({ n: n, nm: nm, jk: jk, tr: tr, mu: mu, shoe: shoe, ct: ct, bonus: false });
         }
       }
     } else {
@@ -109,10 +126,10 @@ function run() {
           var fm = blk.match(/\b([0-9xXfF]{3,8})\b/);
           var mu2 = fm ? fm[1] : '-';
           var om = blk.match(/\$?(\d{1,3}\.\d{1,2})\b/);
-          var ct2 = om ? parseFloat(om[1]) : 10;
+          var ct2 = om ? parseFloat(om[1]) : 12.0;
           var rt = blk.match(/\b(8\d|9\d|1[0-3]\d)\b/);
           var rtB = rt ? (parseInt(rt[1], 10) - 75) * 0.5 : 0;
-          H.push({ n: candN, nm: candNm.toUpperCase(), jk: blk, tr: '', mu: mu2, ct: ct2, rt: rtB, bonus: false });
+          H.push({ n: candN, nm: candNm.toUpperCase(), jk: blk, tr: '', mu: mu2, shoe: 'F', ct: ct2, rt: rtB, bonus: false });
         }
       }
     }
@@ -124,7 +141,7 @@ function run() {
   }
 
   currentH = H;
-  currentMeta = { name: raceName, track: trackName, alloc: allocVal, isPrestige: !!trackName, archiveNotes: archiveList };
+  currentMeta = { name: raceName, track: trackName, alloc: allocVal, type: raceType, isPrestige: !!trackName, archiveNotes: archiveList };
   recalc();
 }
 
@@ -138,32 +155,67 @@ function toggleBonus(num) {
   recalc();
 }
 
+function scoreMusique(mu) {
+  if (!mu || mu === 'Inédit' || mu === '-') return 6;
+  var clean = mu.replace(/\(\d+\)/g, '');
+  var races = clean.match(/[0-9Atd][pahc]/gi);
+  if (!races) {
+    var digits = clean.slice(0, 4).split('');
+    var s = 8;
+    for (var i = 0; i < digits.length; i++) {
+      var w = (4 - i) * 0.45;
+      if (digits[i] === '1') s += 14 * w;
+      else if (digits[i] === '2') s += 9 * w;
+      else if (digits[i] === '3') s += 6 * w;
+    }
+    return s;
+  }
+  var total = 10;
+  var limit = Math.min(4, races.length);
+  for (var i = 0; i < limit; i++) {
+    var pos = races[i].charAt(0).toUpperCase();
+    var weight = (4 - i) * 0.45;
+    if (pos === '1') total += 18 * weight;
+    else if (pos === '2') total += 12 * weight;
+    else if (pos === '3') total += 8 * weight;
+    else if (pos === '4' || pos === '5') total += 4 * weight;
+    else if (pos === '0' || pos === 'A' || pos === 'T' || pos === 'D') total -= 4;
+  }
+  return Math.max(2, total);
+}
+
 function recalc() {
   var H = currentH.slice();
-  var trackBonus = currentMeta.isPrestige ? 8 : 0;
-  var allocBonus = (currentMeta.alloc >= 30000) ? 7 : (currentMeta.alloc >= 20000 ? 4 : 0);
+  var trackBonus = currentMeta.isPrestige ? 5 : 0;
+  var allocBonus = (currentMeta.alloc >= 35000) ? 5 : (currentMeta.alloc >= 20000 ? 2 : 0);
   var isIneditArchive = currentMeta.archiveNotes.join(' ').indexOf('Inéd') !== -1;
 
   for (var i = 0; i < H.length; i++) {
     var h = H[i];
     var sc = trackBonus + allocBonus;
-    if (h.mu === 'Inédit' || h.mu === '-') {
-      sc += isIneditArchive ? 22 : 10;
-    } else {
-      sc += 22;
-      if (h.mu.indexOf('1') === 0) sc += 20;
-      else if (/^[23]/.test(h.mu)) sc += 14;
-      if (h.mu.indexOf('1') !== -1) sc += 10;
-    }
-    if (h.ct >= 1.8 && h.ct <= 9) sc += 32;
-    else if (h.ct < 1.8) sc += 26;
-    else if (h.ct <= 15) sc += 18;
-    else if (h.ct <= 25) sc += 8;
 
+    // 1. تقييم الأداء
+    if (h.mu === 'Inédit' || h.mu === '-') {
+      sc += isIneditArchive ? 16 : 6;
+    } else {
+      sc += scoreMusique(h.mu);
+    }
+
+    // 2. التنعيل في سباقات Trot
+    if (currentMeta.type === 'Trot') {
+      if (h.shoe === 'D4') sc += 16;
+      else if (h.shoe === 'DA' || h.shoe === 'DP') sc += 9;
+    }
+
+    // 3. تقييم النسبة بمعادلة متدرجة دقيقة (تمنع تكرار الأرقام)
+    var coteScore = Math.max(0, 32 - (h.ct * 1.1));
+    sc += coteScore;
+
+    // 4. كفاءة الفارس والمدرب
     var jt = h.jk + ' ' + h.tr;
     for (var pIdx = 0; pIdx < prosList.length; pIdx++) {
       if (jt.indexOf(prosList[pIdx]) !== -1) {
-        sc += 14;
+        sc += 8;
         break;
       }
     }
@@ -175,7 +227,7 @@ function recalc() {
   H.sort(function(a, b) { return b.sc - a.sc; });
   var thirdSc = H[2] ? H[2].sc : 0;
   var g = Math.round((H[0].sc - thirdSc) * 10) / 10;
-  var decTxt = (g >= 10 && H[0].sc >= 70) ? 'راهن (BET) ✅' : 'لا تراهن 🛑';
+  var decTxt = (g >= 7.5 && H[0].sc >= 50) ? 'راهن (BET) ✅' : 'لا تراهن 🛑';
 
   var metaTxt = currentMeta.name;
   if (currentMeta.track) metaTxt += ' | 🏟️ ' + currentMeta.track;
@@ -214,7 +266,8 @@ function recalc() {
   for (var i = 0; i < H.length; i++) {
     var sCls = H[i].bonus ? 'star-btn star-active' : 'star-btn';
     var rowBg = (i < 2) ? 'background:#dcfce7;font-weight:bold' : '';
-    html += '<tr style="' + rowBg + '"><td>' + (i + 1) + '</td><td>' + H[i].n + '</td><td>' + H[i].nm + '</td><td>' + H[i].mu + '</td><td>' + H[i].ct + '</td><td><button class="' + sCls + '" onclick="toggleBonus(' + H[i].n + ')">⭐</button></td><td>' + H[i].sc + '</td></tr>';
+    var shoeTag = (H[i].shoe && H[i].shoe !== 'F') ? ' <small style="color:#059669">[' + H[i].shoe + ']</small>' : '';
+    html += '<tr style="' + rowBg + '"><td>' + (i + 1) + '</td><td>' + H[i].n + '</td><td>' + H[i].nm + shoeTag + '</td><td>' + H[i].mu + '</td><td>' + H[i].ct + '</td><td><button class="' + sCls + '" onclick="toggleBonus(' + H[i].n + ')">⭐</button></td><td>' + H[i].sc + '</td></tr>';
   }
   document.getElementById('tb').innerHTML = html;
   document.getElementById('resbox').style.display = 'block';
@@ -225,37 +278,3 @@ function saveBet() {
   var list = JSON.parse(localStorage.getItem('turf_hist') || '[]');
   list.unshift(lastPick);
   localStorage.setItem('turf_hist', JSON.stringify(list));
-  document.getElementById('savebtn').style.display = 'none';
-  renderHist();
-}
-
-function setRes(idx, win) {
-  var list = JSON.parse(localStorage.getItem('turf_hist') || '[]');
-  list[idx].status = win ? 'فاز ✅' : 'خسر ❌';
-  localStorage.setItem('turf_hist', JSON.stringify(list));
-  renderHist();
-}
-
-function clearHist() {
-  if (confirm('هل تريد مسح جميع السجلات؟')) {
-    localStorage.removeItem('turf_hist');
-    renderHist();
-  }
-}
-
-function renderHist() {
-  var list = JSON.parse(localStorage.getItem('turf_hist') || '[]');
-  var wins = 0;
-  var done = 0;
-  var html = '';
-  for (var i = 0; i < list.length; i++) {
-    if (list[i].status.indexOf('✅') !== -1) { wins++; done++; }
-    else if (list[i].status.indexOf('❌') !== -1) { done++; }
-    html += '<tr><td>' + list[i].date + '</td><td>' + list[i].race + '</td><td style="font-weight:bold;color:#1d4ed8">' + list[i].nums + '</td><td>' + list[i].status + '</td><td><button class="mini-btn" style="background:#16a34a" onclick="setRes(' + i + ',true)">✅</button><button class="mini-btn" style="background:#dc2626" onclick="setRes(' + i + ',false)">❌</button></td></tr>';
-  }
-  var rate = done > 0 ? Math.round((wins / done) * 100) : 0;
-  document.getElementById('stats').textContent = 'نسبة النجاح: ' + rate + '% (' + wins + ' فوز / ' + done + ' منتهي)';
-  document.getElementById('hist-tb').innerHTML = html || '<tr><td colspan="5">لا توجد رهانات محفوظة بعد</td></tr>';
-}
-
-renderHist();
